@@ -23,10 +23,37 @@
       -webkit-touch-callout: none;
       background: #041322;
       color: #ecfeff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Fullscreen interactive water surface */
+    /* Hardware-accelerated silky deep underwater gradient */
+    .water-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, #07223d 0%, #05172d 48%, #030e1c 100%);
+    }
+
+    .water-bg-breathe {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 92% 62% at 50% -12%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, rgba(3, 14, 28, 0) 100%),
+        linear-gradient(180deg, #0b3052 0%, #071e3a 52%, #041222 100%);
+      opacity: 0.35;
+      will-change: opacity;
+      animation: waterBreathe 12s ease-in-out infinite;
+    }
+
+    @keyframes waterBreathe {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.85; }
+    }
+
+    /* Fullscreen interactive water canvas */
     #pillowCanvas {
       position: fixed;
       inset: 0;
@@ -36,9 +63,10 @@
       z-index: 1;
       touch-action: none;
       cursor: crosshair;
+      background: transparent;
     }
 
-    /* Translucent top bar: pointer-events: none so it never blocks touches on canvas */
+    /* Minimalist single-row top header */
     .pillow-header {
       position: fixed;
       top: 0;
@@ -49,8 +77,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(10px, env(safe-area-inset-top)) 16px 10px 16px;
-      background: linear-gradient(180deg, rgba(4, 19, 34, 0.72) 0%, rgba(4, 19, 34, 0.16) 100%);
+      gap: 6px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 8px 12px;
+      background: linear-gradient(180deg, rgba(4, 19, 34, 0.72) 0%, rgba(4, 19, 34, 0.14) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(148, 226, 255, 0.08);
@@ -58,122 +87,147 @@
 
     @media (min-width: 640px) {
       .pillow-header {
-        padding: 12px 28px;
+        padding: 12px 24px;
+        gap: 16px;
       }
     }
 
+    /* Brand wordmark */
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       pointer-events: none;
+      flex-shrink: 0;
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #bae6fd;
-      box-shadow: 0 0 12px rgba(125, 211, 252, 0.85), 0 0 24px rgba(56, 189, 248, 0.35);
-      animation: pulseDot 5.5s ease-in-out infinite;
+      background: #a5f3fc;
+      box-shadow: 0 0 8px rgba(103, 232, 249, 0.8), 0 0 16px rgba(56, 189, 248, 0.35);
+      animation: brandBreathe 5.5s ease-in-out infinite;
     }
 
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.48; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.1); }
+    @keyframes brandBreathe {
+      0%, 100% { opacity: 0.42; transform: scale(0.88); }
+      50% { opacity: 0.96; transform: scale(1.12); }
     }
 
     .brand-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 300;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       text-transform: lowercase;
-      color: rgba(240, 249, 255, 0.92);
-      text-shadow: 0 0 18px rgba(125, 211, 252, 0.52);
+      color: rgba(224, 242, 252, 0.88);
       line-height: 1;
     }
 
     @media (min-width: 640px) {
-      .brand-title {
-        font-size: 18px;
-      }
+      .brand { gap: 8px; }
+      .brand-title { font-size: 15px; }
     }
 
-    .controls {
+    /* Center pill buttons: HOLD & HD */
+    .header-toggles {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       pointer-events: none;
+      flex-shrink: 0;
     }
 
-    @media (min-width: 640px) {
-      .controls {
-        gap: 20px;
-      }
-    }
-
-    /* Interactive HOLD button */
-    .hold-btn {
+    .hold-btn,
+    .hd-btn {
       pointer-events: auto;
       touch-action: none;
       appearance: none;
       -webkit-appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
+      justify-content: center;
+      height: 24px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 226, 255, 0.22);
-      background: rgba(7, 25, 48, 0.6);
-      color: rgba(207, 250, 254, 0.76);
+      font-family: inherit;
       font-size: 9px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      line-height: 1;
       cursor: pointer;
-      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.12s ease;
     }
 
-    @media (min-width: 640px) {
-      .hold-btn {
-        gap: 7px;
-        padding: 8px 14px;
-        font-size: 10px;
-        letter-spacing: 0.22em;
-      }
+    .hold-btn {
+      gap: 5px;
+      padding: 0 9px;
+      border: 1px solid rgba(140, 215, 240, 0.2);
+      background: rgba(7, 25, 48, 0.48);
+      color: rgba(207, 250, 254, 0.74);
     }
 
-    .hold-btn:hover {
-      border-color: rgba(165, 243, 252, 0.42);
-      color: rgba(236, 254, 255, 0.94);
-    }
-
-    .hold-btn:active {
-      transform: scale(0.96);
+    .hold-btn:active,
+    .hd-btn:active {
+      transform: scale(0.95);
     }
 
     .hold-dot {
-      width: 6px;
-      height: 6px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: rgba(148, 226, 255, 0.36);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(148, 226, 255, 0.38);
+      transition: background 0.22s ease, box-shadow 0.22s ease;
     }
 
     .hold-btn.active {
-      background: rgba(34, 180, 220, 0.24);
-      border-color: rgba(125, 232, 255, 0.8);
+      background: rgba(34, 180, 220, 0.22);
+      border-color: rgba(125, 232, 255, 0.72);
       color: #f0f9ff;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.44), inset 0 0 12px rgba(165, 243, 252, 0.22);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.36), inset 0 0 8px rgba(165, 243, 252, 0.18);
     }
 
     .hold-btn.active .hold-dot {
       background: #e0f2fe;
-      box-shadow: 0 0 10px #67e8f9, 0 0 18px #38bdf8;
+      box-shadow: 0 0 8px #67e8f9, 0 0 14px #38bdf8;
     }
 
-    /* Interactive Rotary Knobs */
+    .hd-btn {
+      padding: 0 8px;
+      border: 1px solid rgba(125, 232, 255, 0.62);
+      background: rgba(34, 180, 220, 0.18);
+      color: rgba(224, 242, 254, 0.92);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.28), inset 0 0 6px rgba(165, 243, 252, 0.14);
+    }
+
+    .hd-btn.eco {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: rgba(148, 163, 184, 0.72);
+      box-shadow: none;
+    }
+
+    @media (min-width: 640px) {
+      .header-toggles { gap: 8px; }
+      .hold-btn, .hd-btn { height: 26px; }
+      .hold-btn { padding: 0 11px; }
+      .hd-btn { padding: 0 10px; }
+    }
+
+    /* Right rotary knobs */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .controls { gap: 16px; }
+    }
+
     .knob-container {
       pointer-events: auto;
       touch-action: none;
@@ -181,37 +235,32 @@
       flex-direction: column;
       align-items: center;
       cursor: ns-resize;
-      padding: 2px 3px;
+      padding: 2px;
     }
 
     .knob-ring {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     @media (min-width: 640px) {
-      .knob-container {
-        padding: 2px 6px;
-      }
-      .knob-ring {
-        width: 46px;
-        height: 46px;
-      }
+      .knob-container { padding: 2px 6px; }
+      .knob-ring { width: 42px; height: 42px; }
     }
 
     .knob-svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.24));
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.22));
       transition: filter 0.2s ease, transform 0.15s ease;
     }
 
     .knob-container:hover .knob-svg,
     .knob-container.active .knob-svg {
-      filter: drop-shadow(0 0 14px rgba(103, 232, 249, 0.78));
+      filter: drop-shadow(0 0 12px rgba(103, 232, 249, 0.75));
     }
 
     .knob-container.active .knob-svg {
@@ -223,24 +272,28 @@
       flex-direction: column;
       align-items: center;
       margin-top: -2px;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .knob-label {
-      font-size: 9px;
-      letter-spacing: 0.2em;
+      font-size: 8px;
+      letter-spacing: 0.18em;
       color: rgba(207, 250, 254, 0.78);
       font-weight: 500;
     }
 
     .knob-value {
-      font-size: 9px;
+      font-size: 8px;
       color: rgba(125, 211, 252, 0.84);
       font-weight: 300;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Ethereal initial hint (never blocks pointer events) */
+    @media (min-width: 640px) {
+      .knob-label, .knob-value { font-size: 9px; }
+    }
+
+    /* Centered English startup hint */
     #startHint {
       position: fixed;
       inset: 0;
@@ -261,12 +314,12 @@
 
     .hint-text {
       margin: 0;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 200;
-      letter-spacing: 0.38em;
+      letter-spacing: 0.36em;
       text-transform: uppercase;
-      color: rgba(215, 248, 255, 0.56);
-      text-shadow: 0 0 22px rgba(103, 232, 249, 0.42);
+      color: rgba(215, 248, 255, 0.52);
+      text-shadow: 0 0 22px rgba(103, 232, 249, 0.36);
       animation: breatheHint 5s ease-in-out infinite;
     }
 
@@ -278,29 +331,35 @@
 </head>
 <body>
 
-  <!-- Fullscreen interactive canvas -->
+  <!-- Smooth hardware-accelerated underwater gradient -->
+  <div class="water-bg"></div>
+  <div class="water-bg-breathe"></div>
+
+  <!-- Interactive water surface -->
   <canvas id="pillowCanvas"></canvas>
 
-  <!-- Minimalist translucent top bar -->
+  <!-- Minimalist single-row header -->
   <header class="pillow-header">
     <div class="brand">
       <div class="brand-dot"></div>
       <h1 class="brand-title">pillow</h1>
     </div>
 
-    <div class="controls">
-      <!-- HOLD toggle -->
+    <div class="header-toggles">
       <button id="holdBtn" class="hold-btn" type="button" aria-pressed="false" aria-label="Toggle Hold Mode">
         <span class="hold-dot"></span>
         <span>HOLD</span>
       </button>
+      <button id="hdBtn" class="hd-btn" type="button" aria-pressed="true" aria-label="Toggle HD Mode">HD</button>
+    </div>
 
-      <!-- SHINE knob (Filter Cutoff: 120 Hz - 10,000 Hz, default 2400 Hz) -->
+    <div class="controls">
+      <!-- SHINE (Filter Cutoff: 120 Hz - 10,000 Hz, default 2400 Hz) -->
       <div id="shineKnob" class="knob-container" role="slider" aria-label="Shine Filter Cutoff" aria-valuemin="120" aria-valuemax="10000" aria-valuenow="2400">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
             <defs>
-              <linearGradient id="pillowGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="gradShine" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#38bdf8" />
                 <stop offset="100%" stop-color="#e0f2fe" />
               </linearGradient>
@@ -308,11 +367,11 @@
             <circle cx="32" cy="32" r="24" fill="rgba(6, 20, 44, 0.65)" stroke="rgba(148, 226, 255, 0.14)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
-            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGrad1)" stroke-width="3.5"
+            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#gradShine)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="36" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
-            <g class="knob-pointer" transform="rotate(48 32 32)">
+            <g class="knob-pointer" transform="rotate(45 32 32)">
               <line x1="32" y1="32" x2="32" y2="18" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
               <circle cx="32" cy="18" r="2" fill="#67e8f9" />
             </g>
@@ -324,12 +383,12 @@
         </div>
       </div>
 
-      <!-- DEEP knob (Reverb Depth / Wet Mix: 5% - 92%, default 60%) -->
+      <!-- DEEP (Reverb Mix & Depth: 5% - 92%, default 60%) -->
       <div id="deepKnob" class="knob-container" role="slider" aria-label="Deep Reverb Mix" aria-valuemin="5" aria-valuemax="92" aria-valuenow="60">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
             <defs>
-              <linearGradient id="pillowGradDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="gradDeep" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#818cf8" />
                 <stop offset="100%" stop-color="#67e8f9" />
               </linearGradient>
@@ -337,7 +396,7 @@
             <circle cx="32" cy="32" r="24" fill="rgba(6, 20, 44, 0.65)" stroke="rgba(148, 226, 255, 0.14)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
-            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGradDeep)" stroke-width="3.5"
+            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#gradDeep)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="42" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
@@ -353,12 +412,12 @@
         </div>
       </div>
 
-      <!-- VOLUME knob (0% - 100%, default 75%) -->
+      <!-- VOLUME (Master Gain: 0% - 100%, default 75%) -->
       <div id="volumeKnob" class="knob-container" role="slider" aria-label="Master Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
             <defs>
-              <linearGradient id="pillowGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="gradVol" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#22d3ee" />
                 <stop offset="100%" stop-color="#f0f9ff" />
               </linearGradient>
@@ -366,7 +425,7 @@
             <circle cx="32" cy="32" r="24" fill="rgba(6, 20, 44, 0.65)" stroke="rgba(148, 226, 255, 0.14)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
-            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGrad2)" stroke-width="3.5"
+            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#gradVol)" stroke-width="3.5"
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="28" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
@@ -384,938 +443,162 @@
     </div>
   </header>
 
-  <!-- Minimal ethereal prompt -->
+  <!-- Minimal English prompt -->
   <div id="startHint">
-    <p class="hint-text">touch the water</p>
+    <p class="hint-text">TOUCH THE WATER</p>
   </div>
 
   <script>
-    /**
-     * ============================================================================
-     * 1. PILLOW — BULLETPROOF WEB AUDIO AMBIENT PAD ENGINE
-     * ============================================================================
-     * Signal chain:
-     *   Polyphonic Voices (max 14)
-     *     -> VoiceSum
-     *     -> Master Lowpass Filter (CUTOFF: 140 Hz - 9000 Hz, default 1800 Hz)
-     *     -> Dry (55%) + Stereo Convolver Reverb 2.5s (45%, wrapped in try/catch)
-     *     -> DynamicsCompressor
-     *     -> Master Gain (VOLUME: default 0.78)
-     *     -> Destination
-     */
+    (function () {
+      'use strict';
 
-    // D Lydian scale: D, E, F#, G#, A, B, C#
-    const D_LYDIAN_LOWER_HZ = [
-      73.42,   // D2
-      82.41,   // E2
-      92.50,   // F#2
-      103.83,  // G#2
-      110.00,  // A2
-      123.47,  // B2
-      138.59   // C#3
-    ];
+      /* ======================================================================
+       * 1. UTILITIES & SCALE (D LYDIAN)
+       * ====================================================================== */
+      const D_LYDIAN_LOWER_HZ = [
+        73.42,   // D2
+        82.41,   // E2
+        92.50,   // F#2
+        103.83,  // G#2
+        110.00,  // A2
+        123.47,  // B2
+        138.59   // C#3
+      ];
 
-    const D_LYDIAN_UPPER_HZ = [
-      146.83,  // D3
-      164.81,  // E3
-      185.00,  // F#3
-      207.65,  // G#3
-      220.00,  // A3
-      246.94,  // B3
-      277.18   // C#4
-    ];
-
-    const MAX_VOICES = 14;
-
-    function clamp(val, min, max) {
-      if (!Number.isFinite(val)) return min;
-      return Math.max(min, Math.min(max, val));
-    }
-
-    /**
-     * Hold duration -> Release tail mapping:
-     *  - Short tap (< 0.2s): ~2.5s
-     *  - Medium hold (1.0 - 2.5s): ~9 - 14s
-     *  - Long hold (4.0s+): 22 - 25s
-     */
-    function computeReleaseSeconds(holdSec) {
-      if (holdSec < 0.2) return 2.5;
-      if (holdSec < 4.0) {
-        const t = (holdSec - 0.2) / 3.8;
-        return 2.5 + Math.pow(t, 0.92) * 19.5; // 2.5s -> 22.0s
-      }
-      const extra = clamp((holdSec - 4.0) / 4.0, 0, 1);
-      return 22.0 + extra * 3.0; // 22.0s -> 25.0s
-    }
-
-    class PadVoice {
-      constructor(engine, id, freq, yNorm, pan, isUpper) {
-        this.engine = engine;
-        this.ctx = engine.ctx;
-        this.id = id;
-        this.isUpper = isUpper;
-        this.released = false;
-        this.startTimeMs = performance.now();
-        this.tremoloRate = 5.6 + Math.random() * 0.4; // ~5.8 Hz organic LFO
-
-        const now = this.ctx.currentTime;
-
-        // Envelope gain (never ramped exponentially to 0)
-        this.envGain = this.ctx.createGain();
-        this.envGain.gain.setValueAtTime(0.0001, now);
-
-        // Per-voice tremolo gain modulated by LFO
-        this.tremoloGain = this.ctx.createGain();
-        this.tremoloGain.gain.setValueAtTime(1.0, now);
-
-        this.lfo = this.ctx.createOscillator();
-        this.lfo.type = 'sine';
-        this.lfo.frequency.setValueAtTime(this.tremoloRate, now);
-
-        this.lfoDepthGain = this.ctx.createGain();
-        this.lfoDepthGain.gain.setValueAtTime(0.0, now);
-
-        this.lfo.connect(this.lfoDepthGain);
-        this.lfoDepthGain.connect(this.tremoloGain.gain);
-
-        // Optional stereo panner
-        this.panner = typeof this.ctx.createStereoPanner === 'function'
-          ? this.ctx.createStereoPanner()
-          : null;
-        if (this.panner) {
-          this.panner.pan.setValueAtTime(clamp(pan, -0.78, 0.78), now);
-        }
-
-        // Per-voice gentle lowpass filter
-        this.voiceFilter = this.ctx.createBiquadFilter();
-        this.voiceFilter.type = 'lowpass';
-        this.voiceFilter.Q.setValueAtTime(0.7, now);
-
-        // Osc 1: Warm fundamental sine (slightly detuned -3 cents)
-        this.osc1 = this.ctx.createOscillator();
-        this.osc1.type = 'sine';
-        this.osc1.frequency.setValueAtTime(freq, now);
-        this.osc1.detune.setValueAtTime(-3.0, now);
-        this.osc1Gain = this.ctx.createGain();
-        this.osc1Gain.gain.setValueAtTime(0.36, now);
-
-        // Osc 2: Soft detuned triangle (+5.5 cents)
-        this.osc2 = this.ctx.createOscillator();
-        this.osc2.type = 'triangle';
-        this.osc2.frequency.setValueAtTime(freq, now);
-        this.osc2.detune.setValueAtTime(5.5, now);
-        this.osc2Gain = this.ctx.createGain();
-        this.osc2Gain.gain.setValueAtTime(0.15, now);
-
-        // Osc 3: Upper half -> airy 5th/octave shimmer; Lower half -> gentle sub octave
-        this.osc3 = this.ctx.createOscillator();
-        this.osc3.type = 'sine';
-        this.osc3.frequency.setValueAtTime(isUpper ? freq * 2.0 : Math.max(36.7, freq * 0.5), now);
-        this.osc3.detune.setValueAtTime(isUpper ? -4.0 : 2.0, now);
-        this.osc3Gain = this.ctx.createGain();
-
-        // Osc 4: Subtle fifth harmonic for upper octave airiness, or warm fundamental reinforcement for lower
-        this.osc4 = this.ctx.createOscillator();
-        this.osc4.type = 'sine';
-        this.osc4.frequency.setValueAtTime(isUpper ? freq * 1.498 : freq, now);
-        this.osc4.detune.setValueAtTime(isUpper ? 3.5 : 4.0, now);
-        this.osc4Gain = this.ctx.createGain();
-
-        // Connect oscillators -> voiceFilter -> envGain -> tremoloGain -> panner -> voiceSum
-        this.osc1.connect(this.osc1Gain);
-        this.osc2.connect(this.osc2Gain);
-        this.osc3.connect(this.osc3Gain);
-        this.osc4.connect(this.osc4Gain);
-
-        this.osc1Gain.connect(this.voiceFilter);
-        this.osc2Gain.connect(this.voiceFilter);
-        this.osc3Gain.connect(this.voiceFilter);
-        this.osc4Gain.connect(this.voiceFilter);
-
-        this.voiceFilter.connect(this.envGain);
-        this.envGain.connect(this.tremoloGain);
-
-        if (this.panner) {
-          this.tremoloGain.connect(this.panner);
-          this.panner.connect(engine.voiceSum);
-        } else {
-          this.tremoloGain.connect(engine.voiceSum);
-        }
-
-        this.applyTimbre(yNorm, 0, now, true);
-
-        // Start all oscillators & LFO
-        this.osc1.start(now);
-        this.osc2.start(now);
-        this.osc3.start(now);
-        this.osc4.start(now);
-        this.lfo.start(now);
-
-        // Smooth pillowy swell attack (~0.42s)
-        this.envGain.gain.linearRampToValueAtTime(0.28, now + 0.42);
-      }
-
-      applyTimbre(yNorm, holdSeconds, now, immediate) {
-        const clampedY = clamp(yNorm, 0, 1);
-        const surface = 1 - clampedY;
-        const charge = clamp(holdSeconds / 4.0, 0, 1);
-
-        const osc3Level = this.isUpper
-          ? 0.10 + surface * 0.14 + charge * 0.05
-          : 0.18 + clampedY * 0.14 + charge * 0.05;
-
-        const osc4Level = this.isUpper
-          ? 0.05 + surface * 0.08 + charge * 0.03
-          : 0.14 + charge * 0.04;
-
-        const cutoff = this.isUpper
-          ? 1100 + Math.pow(surface, 1.25) * 5200 + charge * 600
-          : 340 + Math.pow(surface, 1.35) * 1900 + charge * 350;
-
-        if (immediate) {
-          this.osc3Gain.gain.setValueAtTime(clamp(osc3Level, 0.0001, 0.45), now);
-          this.osc4Gain.gain.setValueAtTime(clamp(osc4Level, 0.0001, 0.45), now);
-          this.voiceFilter.frequency.setValueAtTime(clamp(cutoff, 140, 12000), now);
-        } else {
-          this.osc3Gain.gain.setTargetAtTime(clamp(osc3Level, 0.0001, 0.45), now, 0.15);
-          this.osc4Gain.gain.setTargetAtTime(clamp(osc4Level, 0.0001, 0.45), now, 0.15);
-          this.voiceFilter.frequency.setTargetAtTime(clamp(cutoff, 140, 12000), now, 0.15);
-        }
-      }
-
-      update(yNorm, pan) {
-        if (this.released) return;
-        const now = this.ctx.currentTime;
-        const holdSeconds = (performance.now() - this.startTimeMs) / 1000;
-        if (this.panner) {
-          this.panner.pan.setTargetAtTime(clamp(pan, -0.78, 0.78), now, 0.12);
-        }
-        this.applyTimbre(yNorm, holdSeconds, now, false);
-      }
-
-      setTremolo(depth) {
-        if (this.released) return;
-        const now = this.ctx.currentTime;
-        const safeDepth = clamp(depth, 0, 0.34);
-        this.lfoDepthGain.gain.setTargetAtTime(safeDepth, now, 0.07);
-        this.tremoloGain.gain.setTargetAtTime(1.0 - safeDepth * 0.42, now, 0.07);
-      }
-
-      release(overrideSeconds) {
-        if (this.released) return overrideSeconds || 2.5;
-        this.released = true;
-
-        const now = this.ctx.currentTime;
-        const holdSeconds = (performance.now() - this.startTimeMs) / 1000;
-        const releaseSec = (typeof overrideSeconds === 'number' && Number.isFinite(overrideSeconds))
-          ? overrideSeconds
-          : computeReleaseSeconds(holdSeconds);
-
-        const tau = Math.max(0.2, releaseSec / 5.0);
-
-        // Smoothly fade tremolo back to 0
-        this.lfoDepthGain.gain.setTargetAtTime(0.0, now, 0.3);
-        this.tremoloGain.gain.setTargetAtTime(1.0, now, 0.3);
-
-        // Smooth decay using setTargetAtTime (never exponentialRampToValueAtTime(0))
-        const currentGain = clamp(this.envGain.gain.value, 0.0001, 1.0);
-        this.envGain.gain.cancelScheduledValues(now);
-        this.envGain.gain.setValueAtTime(currentGain, now);
-        this.envGain.gain.setTargetAtTime(0.0001, now, tau);
-
-        this.voiceFilter.frequency.cancelScheduledValues(now);
-        this.voiceFilter.frequency.setTargetAtTime(200, now, tau * 1.1);
-
-        const cleanupMs = Math.ceil((releaseSec + 1.8) * 1000);
-        setTimeout(() => {
-          try { this.osc1.stop(); } catch (_) {}
-          try { this.osc2.stop(); } catch (_) {}
-          try { this.osc3.stop(); } catch (_) {}
-          try { this.osc4.stop(); } catch (_) {}
-          try { this.lfo.stop(); } catch (_) {}
-          try { this.envGain.disconnect(); } catch (_) {}
-          try { this.tremoloGain.disconnect(); } catch (_) {}
-          try { if (this.panner) this.panner.disconnect(); } catch (_) {}
-        }, cleanupMs);
-
-        return releaseSec;
-      }
-    }
-
-    class PillowAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.initialized = false;
-        this.unlocked = false;
-        this.voices = new Map();
-        this.voiceOrder = [];
-        this.cutoffHz = 2400;
-        this.reverbMix = 0.60;
-        this.volume = 0.75;
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.max(min, Math.min(max, val));
       }
 
       /**
-       * Synchronously creates & unlocks AudioContext inside the first user gesture
-       * (handles iOS Safari, Android Chrome, and standalone Vercel deployments).
+       * Equal-power harmonic morph between lower (D2-C#3) and upper (D3-C#4) octaves
+       * across a wide vertical zone (y = 0.15 top -> y = 0.85 bottom).
        */
-      unlock() {
-        try {
-          if (navigator.audioSession) {
-            try { navigator.audioSession.type = 'playback'; } catch (_) {}
-          }
-
-          if (!this.initialized) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-
-            this.ctx = new AudioCtx();
-            const now = this.ctx.currentTime;
-
-            // 1. Voice Sum Bus
-            this.voiceSum = this.ctx.createGain();
-            this.voiceSum.gain.setValueAtTime(0.84, now);
-
-            // 2. Master Lowpass Filter (SHINE: 120 Hz - 10,000 Hz, default 2400 Hz)
-            this.masterFilter = this.ctx.createBiquadFilter();
-            this.masterFilter.type = 'lowpass';
-            this.masterFilter.frequency.setValueAtTime(this.cutoffHz, now);
-            this.masterFilter.Q.setValueAtTime(1.1, now);
-
-            // 3. Dynamics Compressor
-            this.compressor = this.ctx.createDynamicsCompressor();
-            this.compressor.threshold.setValueAtTime(-14, now);
-            this.compressor.knee.setValueAtTime(24, now);
-            this.compressor.ratio.setValueAtTime(4.5, now);
-            this.compressor.attack.setValueAtTime(0.02, now);
-            this.compressor.release.setValueAtTime(0.28, now);
-
-            // 4. Master Gain (VOLUME: default 0.75)
-            this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.setValueAtTime(this.volume, now);
-
-            // 5. Dry / Wet Stereo Convolution Reverb (3.5s lush tail, controlled by DEEP)
-            this.dryGain = this.ctx.createGain();
-            this.reverbGain = this.ctx.createGain();
-
-            const initialWet = clamp(this.reverbMix, 0.05, 0.92);
-            const initialDry = clamp(1 - initialWet * 0.72, 0.18, 0.96);
-            this.dryGain.gain.setValueAtTime(initialDry, now);
-            this.reverbGain.gain.setValueAtTime(initialWet * 1.15, now);
-
-            this.voiceSum.connect(this.masterFilter);
-            this.masterFilter.connect(this.dryGain);
-            this.dryGain.connect(this.compressor);
-
-            try {
-              this.reverb = this.ctx.createConvolver();
-              this.reverb.buffer = this.createReverbImpulse(3.5, 2.15);
-
-              this.masterFilter.connect(this.reverb);
-              this.reverb.connect(this.reverbGain);
-              this.reverbGain.connect(this.compressor);
-            } catch (reverbErr) {
-              // Fallback: boost dry gain slightly if ConvolverNode fails
-              this.dryGain.gain.setValueAtTime(0.9, now);
-              console.warn('Reverb fallback active:', reverbErr);
-            }
-
-            this.compressor.connect(this.masterGain);
-            this.masterGain.connect(this.ctx.destination);
-
-            this.initialized = true;
-          }
-
-          // Synchronously resume if suspended
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
-
-          // Trigger a 1-sample silent AudioBufferSourceNode once to unlock iOS Safari
-          if (this.ctx && !this.unlocked) {
-            const silentBuf = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
-            const src = this.ctx.createBufferSource();
-            src.buffer = silentBuf;
-            src.connect(this.ctx.destination);
-            src.start(0);
-            this.unlocked = true;
-          }
-        } catch (err) {
-          console.warn('Audio unlock warning:', err);
-        }
-      }
-
-      createReverbImpulse(duration, decay) {
-        const sampleRate = this.ctx.sampleRate;
-        const length = Math.floor(sampleRate * duration);
-        const impulse = this.ctx.createBuffer(2, length, sampleRate);
-
-        for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
-          let lastOut = 0;
-          for (let i = 0; i < length; i++) {
-            const t = i / length;
-            const fadeIn = Math.min(1, i / (sampleRate * 0.05));
-            const env = fadeIn * Math.pow(1 - t, decay);
-            const white = Math.random() * 2 - 1;
-            lastOut = (lastOut + 0.16 * white) / 1.16;
-            data[i] = lastOut * env * 1.5;
-          }
-        }
-        return impulse;
-      }
-
-      getFreqFromPosition(xNorm, isUpper) {
-        const scale = isUpper ? D_LYDIAN_UPPER_HZ : D_LYDIAN_LOWER_HZ;
-        const clamped = clamp(xNorm, 0, 1);
-        const idx = Math.min(scale.length - 1, Math.floor(clamped * scale.length));
-        return scale[idx];
-      }
-
-      startVoice(voiceId, xNorm, yNorm, onEvictCallback) {
-        this.unlock();
-        if (!this.ctx) return null;
-
-        // Voice stealing if polyphony limit (14) is reached
-        while (this.voiceOrder.length >= MAX_VOICES) {
-          const oldestId = this.voiceOrder.shift();
-          const oldVoice = this.voices.get(oldestId);
-          if (oldVoice) {
-            oldVoice.release(2.0);
-            this.voices.delete(oldestId);
-            if (onEvictCallback) onEvictCallback(oldestId, 2.0);
-          }
-        }
-
-        const isUpper = yNorm < 0.5;
-        const freq = this.getFreqFromPosition(xNorm, isUpper);
-        const pan = (xNorm - 0.5) * 1.3;
-        const voice = new PadVoice(this, voiceId, freq, yNorm, pan, isUpper);
-        this.voices.set(voiceId, voice);
-        this.voiceOrder.push(voiceId);
-        return voice;
-      }
-
-      updateVoice(voiceId, xNorm, yNorm) {
-        const voice = this.voices.get(voiceId);
-        if (!voice) return;
-        const pan = (xNorm - 0.5) * 1.3;
-        voice.update(yNorm, pan);
-      }
-
-      setVoiceTremolo(voiceId, depth) {
-        const voice = this.voices.get(voiceId);
-        if (voice) voice.setTremolo(depth);
-      }
-
-      stopVoice(voiceId, overrideSeconds) {
-        const voice = this.voices.get(voiceId);
-        if (voice) {
-          const releaseSec = voice.release(overrideSeconds);
-          this.voices.delete(voiceId);
-          this.voiceOrder = this.voiceOrder.filter((id) => id !== voiceId);
-          return releaseSec;
-        }
-        return (typeof overrideSeconds === 'number') ? overrideSeconds : 2.5;
-      }
-
-      setCutoff(hz) {
-        this.cutoffHz = clamp(hz, 120, 10000);
-        if (this.masterFilter && this.ctx) {
-          this.masterFilter.frequency.setTargetAtTime(this.cutoffHz, this.ctx.currentTime, 0.04);
-        }
-      }
-
-      setReverbMix(mix) {
-        this.reverbMix = clamp(mix, 0.05, 0.92);
-        if (this.dryGain && this.reverbGain && this.ctx) {
-          const now = this.ctx.currentTime;
-          const wet = this.reverbMix;
-          const dry = clamp(1 - wet * 0.72, 0.18, 0.96);
-          this.dryGain.gain.setTargetAtTime(dry, now, 0.05);
-          this.reverbGain.gain.setTargetAtTime(wet * 1.15, now, 0.05);
-        }
-      }
-
-      setVolume(val) {
-        this.volume = clamp(val, 0.0001, 1.0);
-        if (this.masterGain && this.ctx) {
-          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
-        }
-      }
-    }
-
-    const audioEngine = new PillowAudioEngine();
-
-    /**
-     * ============================================================================
-     * 2. ROTARY KNOBS (POINTER EVENTS WITH setPointerCapture + WHEEL)
-     * ============================================================================
-     */
-    class RotaryKnob {
-      constructor(element, options) {
-        this.el = element;
-        this.arc = element.querySelector('.knob-arc');
-        this.pointer = element.querySelector('.knob-pointer');
-        this.valueEl = options.valueEl;
-        this.norm = options.initialNorm;
-        this.onChange = options.onChange;
-        this.format = options.format;
-        this.arcLength = 113.1;
-
-        this.dragging = false;
-        this.activePointerId = null;
-        this.startY = 0;
-        this.startNorm = this.norm;
-
-        this.render();
-        this.bindEvents();
-      }
-
-      setNorm(n) {
-        this.norm = clamp(n, 0, 1);
-        this.render();
-        this.onChange(this.norm);
-      }
-
-      render() {
-        const dashOffset = this.arcLength * (1 - this.norm);
-        this.arc.style.strokeDashoffset = dashOffset.toFixed(2);
-
-        const angle = -135 + this.norm * 270;
-        this.pointer.setAttribute('transform', `rotate(${angle.toFixed(1)} 32 32)`);
-
-        if (this.valueEl) {
-          this.valueEl.textContent = this.format(this.norm);
-        }
-      }
-
-      bindEvents() {
-        this.el.addEventListener('pointerdown', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          audioEngine.unlock();
-          this.dragging = true;
-          this.activePointerId = e.pointerId;
-          this.startY = e.clientY;
-          this.startNorm = this.norm;
-          this.el.classList.add('active');
-          try { this.el.setPointerCapture(e.pointerId); } catch (_) {}
-        });
-
-        this.el.addEventListener('pointermove', (e) => {
-          if (!this.dragging || e.pointerId !== this.activePointerId) return;
-          e.stopPropagation();
-          e.preventDefault();
-          const deltaY = this.startY - e.clientY;
-          this.setNorm(this.startNorm + deltaY / 140);
-        });
-
-        const endDrag = (e) => {
-          if (!this.dragging || e.pointerId !== this.activePointerId) return;
-          e.stopPropagation();
-          this.dragging = false;
-          this.activePointerId = null;
-          this.el.classList.remove('active');
-          try { this.el.releasePointerCapture(e.pointerId); } catch (_) {}
+      function computeOctaveMix(yNorm) {
+        const t = clamp((0.85 - yNorm) / 0.70, 0, 1); // 1 = upper, 0 = lower
+        return {
+          t,
+          upper: Math.sin(t * Math.PI * 0.5),
+          lower: Math.cos(t * Math.PI * 0.5)
         };
-
-        this.el.addEventListener('pointerup', endDrag);
-        this.el.addEventListener('pointercancel', endDrag);
-
-        this.el.addEventListener('wheel', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          audioEngine.unlock();
-          const step = e.deltaY < 0 ? 0.04 : -0.04;
-          this.setNorm(this.norm + step);
-        }, { passive: false });
       }
-    }
 
-    const MIN_SHINE = 120;
-    const MAX_SHINE = 10000;
-    const normToHz = (n) => MIN_SHINE * Math.pow(MAX_SHINE / MIN_SHINE, n);
-    const hzToNorm = (hz) => Math.log(hz / MIN_SHINE) / Math.log(MAX_SHINE / MIN_SHINE);
-
-    new RotaryKnob(document.getElementById('shineKnob'), {
-      valueEl: document.getElementById('shineValue'),
-      initialNorm: hzToNorm(2400),
-      format: (n) => {
-        const hz = normToHz(n);
-        return hz >= 1000 ? `${(hz / 1000).toFixed(1)} kHz` : `${Math.round(hz)} Hz`;
-      },
-      onChange: (n) => audioEngine.setCutoff(normToHz(n))
-    });
-
-    const MIN_DEEP = 0.05;
-    const MAX_DEEP = 0.92;
-    const normToDeep = (n) => MIN_DEEP + n * (MAX_DEEP - MIN_DEEP);
-    const deepToNorm = (d) => (d - MIN_DEEP) / (MAX_DEEP - MIN_DEEP);
-
-    new RotaryKnob(document.getElementById('deepKnob'), {
-      valueEl: document.getElementById('deepValue'),
-      initialNorm: deepToNorm(0.60),
-      format: (n) => `${Math.round(normToDeep(n) * 100)}%`,
-      onChange: (n) => audioEngine.setReverbMix(normToDeep(n))
-    });
-
-    new RotaryKnob(document.getElementById('volumeKnob'), {
-      valueEl: document.getElementById('volumeValue'),
-      initialNorm: 0.75,
-      format: (n) => `${Math.round(n * 100)}%`,
-      onChange: (n) => audioEngine.setVolume(n)
-    });
-
-    /**
-     * ============================================================================
-     * 3. MULTI-TOUCH POINTER EVENTS ON CANVAS + HOLD + FINGER-VIBRATION TREMOLO
-     * ============================================================================
-     */
-    const canvas = document.getElementById('pillowCanvas');
-    const ctx = canvas.getContext('2d');
-    const startHint = document.getElementById('startHint');
-    const holdBtn = document.getElementById('holdBtn');
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let hasInteracted = false;
-    let holdMode = false;
-    let nextVoiceSeq = 1;
-
-    function resizeCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    // Active held pointers: pointerId -> state
-    const activePointers = new Map();
-
-    // Latched clouds when HOLD is active: voiceId -> cloud
-    const latchedClouds = new Map();
-
-    // Released clouds fading out in exact sync with audio release tail
-    const fadingClouds = [];
-
-    function handleVoiceEvicted(evictedVoiceId, fadeSec) {
-      const now = performance.now();
-      const latched = latchedClouds.get(evictedVoiceId);
-      if (latched) {
-        fadingClouds.push({
-          x: latched.x,
-          y: latched.y,
-          radius: latched.radius,
-          charge: latched.charge,
-          isUpper: latched.isUpper,
-          releaseTime: now,
-          durationMs: fadeSec * 1000
-        });
-        latchedClouds.delete(evictedVoiceId);
-      }
-    }
-
-    // HOLD toggle button
-    holdBtn.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      audioEngine.unlock();
-
-      holdMode = !holdMode;
-      holdBtn.classList.toggle('active', holdMode);
-      holdBtn.setAttribute('aria-pressed', String(holdMode));
-
-      if (!holdMode && latchedClouds.size > 0) {
-        const now = performance.now();
-        for (const [voiceId, cloud] of latchedClouds.entries()) {
-          audioEngine.stopVoice(voiceId, 6.5);
-          fadingClouds.push({
-            x: cloud.x,
-            y: cloud.y,
-            radius: cloud.radius,
-            charge: cloud.charge,
-            isUpper: cloud.isUpper,
-            releaseTime: now,
-            durationMs: 6500
-          });
+      /**
+       * Maps hold duration (seconds) to release tail (seconds):
+       * - Short tap (< 0.2s): ~2.5s
+       * - Medium hold (1.0 - 2.0s): ~8s
+       * - Long hold (4.0s+): 22 - 25s
+       */
+      function computeReleaseSeconds(holdSec) {
+        if (holdSec < 0.2) return 2.5;
+        if (holdSec < 1.5) {
+          const t = (holdSec - 0.2) / 1.3;
+          return 2.5 + t * 5.5; // 2.5s -> 8.0s
         }
-        latchedClouds.clear();
-      }
-    });
-
-    // Prevent iOS/Android scrolling, bouncing, or double-tap zoom on canvas
-    canvas.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      audioEngine.unlock();
-    }, { passive: false });
-
-    canvas.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-    }, { passive: false });
-
-    // Pointer Events for true multi-touch polyphony & desktop mouse
-    canvas.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      if (!hasInteracted) {
-        hasInteracted = true;
-        startHint.classList.add('hidden-hint');
-      }
-
-      audioEngine.unlock();
-      if (audioEngine.ctx && audioEngine.ctx.state === 'suspended') {
-        audioEngine.ctx.resume();
-      }
-
-      const now = performance.now();
-      const x = e.clientX;
-      const y = e.clientY;
-      const xNorm = clamp(x / width, 0, 1);
-      const yNorm = clamp(y / height, 0, 1);
-      const isUpper = yNorm < 0.5;
-
-      const voiceId = `v_${nextVoiceSeq++}`;
-      const voice = audioEngine.startVoice(voiceId, xNorm, yNorm, handleVoiceEvicted);
-
-      // Register pointer immediately so visual glow spawns with zero delay
-      activePointers.set(e.pointerId, {
-        voiceId,
-        voice,
-        isUpper,
-        x,
-        y,
-        lastX: x,
-        lastY: y,
-        lastMoveTime: now,
-        startTime: now,
-        wiggleEnergy: 0,
-        tremoloDepth: 0
-      });
-
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      const p = activePointers.get(e.pointerId);
-      if (!p) return;
-      e.preventDefault();
-
-      const now = performance.now();
-      const x = e.clientX;
-      const y = e.clientY;
-      const dx = x - p.lastX;
-      const dy = y - p.lastY;
-      const dist = Math.hypot(dx, dy);
-      const dt = Math.max(4, now - p.lastMoveTime);
-
-      // Detect small rapid finger vibration / wiggle
-      const speedPxPerSec = (dist / dt) * 1000;
-      if (dist > 0.6) {
-        const impulse = Math.min(0.45, (speedPxPerSec / 600) * 0.24);
-        p.wiggleEnergy = Math.min(1.0, p.wiggleEnergy + impulse);
-      }
-
-      p.x = x;
-      p.y = y;
-      p.lastX = x;
-      p.lastY = y;
-      p.lastMoveTime = now;
-
-      const xNorm = clamp(x / width, 0, 1);
-      const yNorm = clamp(y / height, 0, 1);
-      audioEngine.updateVoice(p.voiceId, xNorm, yNorm);
-    });
-
-    function handlePointerRelease(e) {
-      const p = activePointers.get(e.pointerId);
-      if (!p) return;
-
-      const now = performance.now();
-      const holdSec = (now - p.startTime) / 1000;
-      const charge = clamp(holdSec / 4.0, 0, 1);
-      const radius = 98 + charge * 115;
-
-      if (holdMode) {
-        audioEngine.setVoiceTremolo(p.voiceId, 0);
-        latchedClouds.set(p.voiceId, {
-          x: p.x,
-          y: p.y,
-          radius,
-          charge: Math.max(0.35, charge),
-          isUpper: p.isUpper,
-          phase: Math.random() * Math.PI * 2
-        });
-      } else {
-        const releaseSec = audioEngine.stopVoice(p.voiceId);
-        fadingClouds.push({
-          x: p.x,
-          y: p.y,
-          radius,
-          charge,
-          isUpper: p.isUpper,
-          releaseTime: now,
-          durationMs: releaseSec * 1000
-        });
-      }
-
-      activePointers.delete(e.pointerId);
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-    }
-
-    canvas.addEventListener('pointerup', handlePointerRelease);
-    canvas.addEventListener('pointercancel', handlePointerRelease);
-
-    /**
-     * ============================================================================
-     * 4. CLEAN FLOW-INSPIRED UNDERWATER BIOLUMINESCENT RENDER LOOP
-     * ============================================================================
-     */
-    function drawUnderwaterBackground(time) {
-      const breathe = Math.sin(time * 0.00032) * 0.5 + 0.5;
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-
-      grad.addColorStop(0, `rgb(${Math.round(5 + breathe * 5)}, ${Math.round(31 + breathe * 11)}, ${Math.round(57 + breathe * 14)})`);
-      grad.addColorStop(0.46, `rgb(${Math.round(6 + breathe * 4)}, ${Math.round(20 + breathe * 6)}, ${Math.round(46 + breathe * 10)})`);
-      grad.addColorStop(0.84, `rgb(${Math.round(7 + breathe * 3)}, ${Math.round(13 + breathe * 4)}, ${Math.round(35 + breathe * 7)})`);
-      grad.addColorStop(1, '#041322');
-
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Gentle diffused underwater surface light from above
-      const topGlow = ctx.createRadialGradient(
-        width * 0.5, -height * 0.14, 10,
-        width * 0.5, height * 0.22, Math.max(width, height) * 0.78
-      );
-      topGlow.addColorStop(0, `rgba(56, 189, 248, ${(0.085 + breathe * 0.04).toFixed(3)})`);
-      topGlow.addColorStop(0.55, `rgba(30, 64, 130, ${(0.035 + breathe * 0.02).toFixed(3)})`);
-      topGlow.addColorStop(1, 'rgba(4, 19, 34, 0)');
-      ctx.fillStyle = topGlow;
-      ctx.fillRect(0, 0, width, height);
-    }
-
-    function drawBioluminescentCloud(x, y, radius, charge, alphaScale, shimmerBoost, isUpper) {
-      // Outer diffused mist layer
-      const outer = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.22);
-      const outerCore = (0.14 + charge * 0.12 + shimmerBoost * 0.08) * alphaScale;
-      const outerMid = (0.065 + charge * 0.07 + shimmerBoost * 0.04) * alphaScale;
-
-      if (isUpper) {
-        // Upper half: lighter pearl-cyan glow
-        outer.addColorStop(0, `rgba(215, 252, 255, ${outerCore.toFixed(4)})`);
-        outer.addColorStop(0.35, `rgba(110, 232, 250, ${outerMid.toFixed(4)})`);
-        outer.addColorStop(1, 'rgba(12, 28, 64, 0)');
-      } else {
-        // Lower half: deeper teal-indigo glow
-        outer.addColorStop(0, `rgba(145, 215, 255, ${outerCore.toFixed(4)})`);
-        outer.addColorStop(0.35, `rgba(48, 132, 195, ${outerMid.toFixed(4)})`);
-        outer.addColorStop(1, 'rgba(10, 14, 48, 0)');
-      }
-
-      ctx.fillStyle = outer;
-      ctx.beginPath();
-      ctx.arc(x, y, radius * 1.22, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Inner soft bioluminescent core
-      const inner = ctx.createRadialGradient(x, y, 0, x, y, radius * 0.65);
-      const innerCore = (0.20 + charge * 0.16 + shimmerBoost * 0.12) * alphaScale;
-      const innerEdge = (0.05 + charge * 0.05) * alphaScale;
-
-      if (isUpper) {
-        inner.addColorStop(0, `rgba(240, 254, 255, ${innerCore.toFixed(4)})`);
-        inner.addColorStop(0.45, `rgba(135, 242, 255, ${innerEdge.toFixed(4)})`);
-        inner.addColorStop(1, 'rgba(56, 165, 235, 0)');
-      } else {
-        inner.addColorStop(0, `rgba(175, 226, 255, ${innerCore.toFixed(4)})`);
-        inner.addColorStop(0.45, `rgba(62, 102, 200, ${innerEdge.toFixed(4)})`);
-        inner.addColorStop(1, 'rgba(20, 35, 95, 0)');
-      }
-
-      ctx.fillStyle = inner;
-      ctx.beginPath();
-      ctx.arc(x, y, radius * 0.65, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    let lastFrameTime = performance.now();
-
-    function updateAndDrawVisuals(now) {
-      const dtSec = Math.min(0.1, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-
-      // 1. Fading released clouds
-      for (let i = fadingClouds.length - 1; i >= 0; i--) {
-        const c = fadingClouds[i];
-        const progress = (now - c.releaseTime) / c.durationMs;
-
-        if (progress >= 1) {
-          fadingClouds.splice(i, 1);
-          continue;
+        if (holdSec < 4.0) {
+          const t = (holdSec - 1.5) / 2.5;
+          return 8.0 + t * 14.0; // 8.0s -> 22.0s
         }
-
-        const alphaScale = Math.pow(1 - progress, 2.0);
-        const expandedRadius = c.radius * (1 + progress * 0.35);
-        drawBioluminescentCloud(c.x, c.y, expandedRadius, c.charge, alphaScale, 0, c.isUpper);
+        const extra = clamp((holdSec - 4.0) / 4.0, 0, 1);
+        return 22.0 + extra * 3.0; // 22.0s -> 25.0s
       }
 
-      // 2. Latched clouds (HOLD active)
-      for (const cloud of latchedClouds.values()) {
-        const breathe = Math.sin(now * 0.002 + cloud.phase) * 10;
-        const alphaPulse = 0.86 + Math.sin(now * 0.0018 + cloud.phase) * 0.12;
-        drawBioluminescentCloud(cloud.x, cloud.y, cloud.radius + breathe, cloud.charge, alphaPulse, 0, cloud.isUpper);
-      }
+      /* ======================================================================
+       * 2. BULLETPROOF MOBILE-OPTIMIZED WEB AUDIO ENGINE
+       * ====================================================================== */
+      class PadVoice {
+        constructor(engine, id, baseFreq, pan, yNorm, isHD) {
+          this.engine = engine;
+          this.ctx = engine.ctx;
+          this.id = id;
+          this.baseFreq = baseFreq;
+          this.isHD = isHD;
+          this.released = false;
+          this.disposed = false;
+          this.cleanupTimer = null;
+          this.startTimeMs = performance.now();
 
-      // 3. Active held pointers (finger-vibration tremolo + synced glow shimmer)
-      for (const p of activePointers.values()) {
-        const holdSec = (now - p.startTime) / 1000;
-        const charge = clamp(holdSec / 4.0, 0, 1);
+          const now = this.ctx.currentTime;
+          const mix = computeOctaveMix(yNorm);
 
-        // Decay wiggle energy smoothly when finger stays still
-        p.wiggleEnergy = Math.max(0, p.wiggleEnergy - dtSec * 1.45);
-        const targetTremolo = p.wiggleEnergy * 0.32;
-        p.tremoloDepth += (targetTremolo - p.tremoloDepth) * Math.min(1, dtSec * 10);
-        audioEngine.setVoiceTremolo(p.voiceId, p.tremoloDepth);
+          // Envelope gain (safe non-zero floor)
+          this.envGain = this.ctx.createGain();
+          this.envGain.gain.setValueAtTime(0.0001, now);
 
-        const xNorm = clamp(p.x / width, 0, 1);
-        const yNorm = clamp(p.y / height, 0, 1);
-        audioEngine.updateVoice(p.voiceId, xNorm, yNorm);
+          // Equal-power octave crossfade buses (lower D2-C#3 & upper D3-C#4)
+          this.lowerGain = this.ctx.createGain();
+          this.lowerGain.gain.setValueAtTime(mix.lower, now);
+          this.lowerGain.connect(this.envGain);
 
-        const rate = p.voice ? p.voice.tremoloRate : 5.8;
-        const lfoWave = Math.sin((now / 1000) * Math.PI * 2 * rate) * 0.5 + 0.5;
-        const tremoloNorm = p.tremoloDepth / 0.32;
-        const shimmerBoost = tremoloNorm * lfoWave;
-        const shimmerRadius = tremoloNorm * (lfoWave - 0.5) * 18;
+          this.upperGain = this.ctx.createGain();
+          this.upperGain.gain.setValueAtTime(mix.upper, now);
+          this.upperGain.connect(this.envGain);
 
-        const breathe = Math.sin(now * 0.0026) * 8;
-        const radius = 98 + charge * 115 + breathe + shimmerRadius;
-        drawBioluminescentCloud(p.x, p.y, radius, charge, 1.0, shimmerBoost, p.isUpper);
-      }
+          // Tremolo modulation stage connected to shared 5.8 Hz LFO
+          this.tremoloGain = this.ctx.createGain();
+          this.tremoloGain.gain.setValueAtTime(1.0, now);
 
-      ctx.restore();
-    }
+          this.lfoDepthGain = this.ctx.createGain();
+          this.lfoDepthGain.gain.setValueAtTime(0.0, now);
+          engine.globalLfo.connect(this.lfoDepthGain);
+          this.lfoDepthGain.connect(this.tremoloGain.gain);
 
-    function animate(time) {
-      drawUnderwaterBackground(time);
-      updateAndDrawVisuals(time);
-      requestAnimationFrame(animate);
-    }
+          // Optional stereo panner
+          this.panner = typeof this.ctx.createStereoPanner === 'function'
+            ? this.ctx.createStereoPanner()
+            : null;
+          if (this.panner) {
+            this.panner.pan.setValueAtTime(clamp(pan, -0.75, 0.75), now);
+          }
 
-    window.onload = function () {
-      requestAnimationFrame(animate);
-    };
-  </script>
-</body>
-</html>
-```
+          this.oscs = [];
+
+          // Lower octave primary warm triangle
+          const lowOsc1 = this.ctx.createOscillator();
+          lowOsc1.type = 'triangle';
+          lowOsc1.frequency.setValueAtTime(baseFreq, now);
+          const lowG1 = this.ctx.createGain();
+          lowG1.gain.setValueAtTime(isHD ? 0.34 : 0.44, now);
+          lowOsc1.connect(lowG1);
+          lowG1.connect(this.lowerGain);
+          lowOsc1.start(now);
+          this.oscs.push(lowOsc1);
+
+          // Upper octave primary warm triangle (phase-locked 2x harmonic)
+          const highOsc1 = this.ctx.createOscillator();
+          highOsc1.type = 'triangle';
+          highOsc1.frequency.setValueAtTime(baseFreq * 2.0, now);
+          const highG1 = this.ctx.createGain();
+          highG1.gain.setValueAtTime(isHD ? 0.32 : 0.42, now);
+          highOsc1.connect(highG1);
+          highG1.connect(this.upperGain);
+          highOsc1.start(now);
+          this.oscs.push(highOsc1);
+
+          // HD mode adds gently detuned sine layers to both octaves for lush underwater warmth
+          if (isHD) {
+            const lowOsc2 = this.ctx.createOscillator();
+            lowOsc2.type = 'sine';
+            lowOsc2.frequency.setValueAtTime(baseFreq, now);
+            lowOsc2.detune.setValueAtTime(5.5, now);
+            const lowG2 = this.ctx.createGain();
+            lowG2.gain.setValueAtTime(0.30, now);
+            lowOsc2.connect(lowG2);
+            lowG2.connect(this.lowerGain);
+            lowOsc2.start(now);
+            this.oscs.push(lowOsc2);
+
+            const highOsc2 = this.ctx.createOscillator();
+            highOsc2.type = 'sine';
+            highOsc2.frequency.setValueAtTime(baseFreq * 2.0, now);
+            highOsc2.detune.setValueAtTime(-5.0, now);
+            const highG2 = this.ctx.createGain();
+            highG2.gain.setValueAtTime(0.28, now);
+            highOsc2.connect(highG2);
+            highG2.connect(this.upperGain);
+            highOsc2.start(now);
+            this.oscs.push(highOsc2);
+          }
+
+          // Connect voice -> tremolo -> panner -> voiceBus
+          t
