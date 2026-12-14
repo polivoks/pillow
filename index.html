@@ -1,10 +1,10 @@
 ```html
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>pillow — ambient pad synthesizer</title>
+  <title>pillow — Ambient Pad Synthesizer</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -103,13 +103,13 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
       pointer-events: none;
     }
 
     @media (min-width: 640px) {
       .controls {
-        gap: 24px;
+        gap: 20px;
       }
     }
 
@@ -121,18 +121,27 @@
       -webkit-appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 11px;
       border-radius: 999px;
       border: 1px solid rgba(148, 226, 255, 0.22);
       background: rgba(7, 25, 48, 0.6);
       color: rgba(207, 250, 254, 0.76);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .hold-btn {
+        gap: 7px;
+        padding: 8px 14px;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+      }
     }
 
     .hold-btn:hover {
@@ -172,18 +181,21 @@
       flex-direction: column;
       align-items: center;
       cursor: ns-resize;
-      padding: 2px 6px;
+      padding: 2px 3px;
     }
 
     .knob-ring {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     @media (min-width: 640px) {
+      .knob-container {
+        padding: 2px 6px;
+      }
       .knob-ring {
         width: 46px;
         height: 46px;
@@ -283,8 +295,8 @@
         <span>HOLD</span>
       </button>
 
-      <!-- CUTOFF knob (140 Hz - 9000 Hz, default 1800 Hz) -->
-      <div id="cutoffKnob" class="knob-container" role="slider" aria-label="Filter Cutoff" aria-valuemin="140" aria-valuemax="9000" aria-valuenow="1800">
+      <!-- SHINE knob (Filter Cutoff: 120 Hz - 10,000 Hz, default 2400 Hz) -->
+      <div id="shineKnob" class="knob-container" role="slider" aria-label="Shine Filter Cutoff" aria-valuemin="120" aria-valuemax="10000" aria-valuenow="2400">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
             <defs>
@@ -297,23 +309,52 @@
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGrad1)" stroke-width="3.5"
-                    stroke-dasharray="113.1 150.8" stroke-dashoffset="44" stroke-linecap="round"
+                    stroke-dasharray="113.1 150.8" stroke-dashoffset="36" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
-            <g class="knob-pointer" transform="rotate(30 32 32)">
+            <g class="knob-pointer" transform="rotate(48 32 32)">
               <line x1="32" y1="32" x2="32" y2="18" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
               <circle cx="32" cy="18" r="2" fill="#67e8f9" />
             </g>
           </svg>
         </div>
         <div class="knob-meta">
-          <span class="knob-label">CUTOFF</span>
-          <span id="cutoffValue" class="knob-value">1.8 kHz</span>
+          <span class="knob-label">SHINE</span>
+          <span id="shineValue" class="knob-value">2.4 kHz</span>
         </div>
       </div>
 
-      <!-- VOLUME knob (0% - 100%, default 78%) -->
-      <div id="volumeKnob" class="knob-container" role="slider" aria-label="Master Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78">
+      <!-- DEEP knob (Reverb Depth / Wet Mix: 5% - 92%, default 60%) -->
+      <div id="deepKnob" class="knob-container" role="slider" aria-label="Deep Reverb Mix" aria-valuemin="5" aria-valuemax="92" aria-valuenow="60">
+        <div class="knob-ring">
+          <svg class="knob-svg" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="pillowGradDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#67e8f9" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="24" fill="rgba(6, 20, 44, 0.65)" stroke="rgba(148, 226, 255, 0.14)" stroke-width="3.5"
+                    stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
+                    transform="rotate(135 32 32)" />
+            <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGradDeep)" stroke-width="3.5"
+                    stroke-dasharray="113.1 150.8" stroke-dashoffset="42" stroke-linecap="round"
+                    transform="rotate(135 32 32)" />
+            <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
+            <g class="knob-pointer" transform="rotate(35 32 32)">
+              <line x1="32" y1="32" x2="32" y2="18" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
+              <circle cx="32" cy="18" r="2" fill="#818cf8" />
+            </g>
+          </svg>
+        </div>
+        <div class="knob-meta">
+          <span class="knob-label">DEEP</span>
+          <span id="deepValue" class="knob-value">60%</span>
+        </div>
+      </div>
+
+      <!-- VOLUME knob (0% - 100%, default 75%) -->
+      <div id="volumeKnob" class="knob-container" role="slider" aria-label="Master Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
             <defs>
@@ -326,10 +367,10 @@
                     stroke-dasharray="113.1 150.8" stroke-dashoffset="0" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle class="knob-arc" cx="32" cy="32" r="24" fill="none" stroke="url(#pillowGrad2)" stroke-width="3.5"
-                    stroke-dasharray="113.1 150.8" stroke-dashoffset="25" stroke-linecap="round"
+                    stroke-dasharray="113.1 150.8" stroke-dashoffset="28" stroke-linecap="round"
                     transform="rotate(135 32 32)" />
             <circle cx="32" cy="32" r="15.5" fill="rgba(10, 30, 58, 0.86)" stroke="rgba(165, 243, 252, 0.22)" stroke-width="1" />
-            <g class="knob-pointer" transform="rotate(75 32 32)">
+            <g class="knob-pointer" transform="rotate(68 32 32)">
               <line x1="32" y1="32" x2="32" y2="18" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
               <circle cx="32" cy="18" r="2" fill="#a5f3fc" />
             </g>
@@ -337,7 +378,7 @@
         </div>
         <div class="knob-meta">
           <span class="knob-label">VOLUME</span>
-          <span id="volumeValue" class="knob-value">78%</span>
+          <span id="volumeValue" class="knob-value">75%</span>
         </div>
       </div>
     </div>
@@ -345,7 +386,7 @@
 
   <!-- Minimal ethereal prompt -->
   <div id="startHint">
-    <p class="hint-text">коснись воды</p>
+    <p class="hint-text">touch the water</p>
   </div>
 
   <script>
@@ -608,8 +649,9 @@
         this.unlocked = false;
         this.voices = new Map();
         this.voiceOrder = [];
-        this.cutoffHz = 1800;
-        this.volume = 0.78;
+        this.cutoffHz = 2400;
+        this.reverbMix = 0.60;
+        this.volume = 0.75;
       }
 
       /**
@@ -633,7 +675,7 @@
             this.voiceSum = this.ctx.createGain();
             this.voiceSum.gain.setValueAtTime(0.84, now);
 
-            // 2. Master Lowpass Filter (CUTOFF: 140 Hz - 9000 Hz, default 1800 Hz)
+            // 2. Master Lowpass Filter (SHINE: 120 Hz - 10,000 Hz, default 2400 Hz)
             this.masterFilter = this.ctx.createBiquadFilter();
             this.masterFilter.type = 'lowpass';
             this.masterFilter.frequency.setValueAtTime(this.cutoffHz, now);
@@ -647,13 +689,18 @@
             this.compressor.attack.setValueAtTime(0.02, now);
             this.compressor.release.setValueAtTime(0.28, now);
 
-            // 4. Master Gain (VOLUME: default 0.78)
+            // 4. Master Gain (VOLUME: default 0.75)
             this.masterGain = this.ctx.createGain();
             this.masterGain.gain.setValueAtTime(this.volume, now);
 
-            // 5. Dry / Wet Stereo Convolution Reverb (2.5s, ~45% wet) wrapped safely in try/catch
+            // 5. Dry / Wet Stereo Convolution Reverb (3.5s lush tail, controlled by DEEP)
             this.dryGain = this.ctx.createGain();
-            this.dryGain.gain.setValueAtTime(0.55, now);
+            this.reverbGain = this.ctx.createGain();
+
+            const initialWet = clamp(this.reverbMix, 0.05, 0.92);
+            const initialDry = clamp(1 - initialWet * 0.72, 0.18, 0.96);
+            this.dryGain.gain.setValueAtTime(initialDry, now);
+            this.reverbGain.gain.setValueAtTime(initialWet * 1.15, now);
 
             this.voiceSum.connect(this.masterFilter);
             this.masterFilter.connect(this.dryGain);
@@ -661,9 +708,7 @@
 
             try {
               this.reverb = this.ctx.createConvolver();
-              this.reverb.buffer = this.createReverbImpulse(2.5, 2.3);
-              this.reverbGain = this.ctx.createGain();
-              this.reverbGain.gain.setValueAtTime(0.45, now);
+              this.reverb.buffer = this.createReverbImpulse(3.5, 2.15);
 
               this.masterFilter.connect(this.reverb);
               this.reverb.connect(this.reverbGain);
@@ -774,9 +819,20 @@
       }
 
       setCutoff(hz) {
-        this.cutoffHz = clamp(hz, 140, 9000);
+        this.cutoffHz = clamp(hz, 120, 10000);
         if (this.masterFilter && this.ctx) {
           this.masterFilter.frequency.setTargetAtTime(this.cutoffHz, this.ctx.currentTime, 0.04);
+        }
+      }
+
+      setReverbMix(mix) {
+        this.reverbMix = clamp(mix, 0.05, 0.92);
+        if (this.dryGain && this.reverbGain && this.ctx) {
+          const now = this.ctx.currentTime;
+          const wet = this.reverbMix;
+          const dry = clamp(1 - wet * 0.72, 0.18, 0.96);
+          this.dryGain.gain.setTargetAtTime(dry, now, 0.05);
+          this.reverbGain.gain.setTargetAtTime(wet * 1.15, now, 0.05);
         }
       }
 
@@ -876,14 +932,14 @@
       }
     }
 
-    const MIN_CUTOFF = 140;
-    const MAX_CUTOFF = 9000;
-    const normToHz = (n) => MIN_CUTOFF * Math.pow(MAX_CUTOFF / MIN_CUTOFF, n);
-    const hzToNorm = (hz) => Math.log(hz / MIN_CUTOFF) / Math.log(MAX_CUTOFF / MIN_CUTOFF);
+    const MIN_SHINE = 120;
+    const MAX_SHINE = 10000;
+    const normToHz = (n) => MIN_SHINE * Math.pow(MAX_SHINE / MIN_SHINE, n);
+    const hzToNorm = (hz) => Math.log(hz / MIN_SHINE) / Math.log(MAX_SHINE / MIN_SHINE);
 
-    new RotaryKnob(document.getElementById('cutoffKnob'), {
-      valueEl: document.getElementById('cutoffValue'),
-      initialNorm: hzToNorm(1800),
+    new RotaryKnob(document.getElementById('shineKnob'), {
+      valueEl: document.getElementById('shineValue'),
+      initialNorm: hzToNorm(2400),
       format: (n) => {
         const hz = normToHz(n);
         return hz >= 1000 ? `${(hz / 1000).toFixed(1)} kHz` : `${Math.round(hz)} Hz`;
@@ -891,9 +947,21 @@
       onChange: (n) => audioEngine.setCutoff(normToHz(n))
     });
 
+    const MIN_DEEP = 0.05;
+    const MAX_DEEP = 0.92;
+    const normToDeep = (n) => MIN_DEEP + n * (MAX_DEEP - MIN_DEEP);
+    const deepToNorm = (d) => (d - MIN_DEEP) / (MAX_DEEP - MIN_DEEP);
+
+    new RotaryKnob(document.getElementById('deepKnob'), {
+      valueEl: document.getElementById('deepValue'),
+      initialNorm: deepToNorm(0.60),
+      format: (n) => `${Math.round(normToDeep(n) * 100)}%`,
+      onChange: (n) => audioEngine.setReverbMix(normToDeep(n))
+    });
+
     new RotaryKnob(document.getElementById('volumeKnob'), {
       valueEl: document.getElementById('volumeValue'),
-      initialNorm: 0.78,
+      initialNorm: 0.75,
       format: (n) => `${Math.round(n * 100)}%`,
       onChange: (n) => audioEngine.setVolume(n)
     });
