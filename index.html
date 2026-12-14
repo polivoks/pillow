@@ -21,18 +21,19 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      background: #041322;
+      background-color: #030e1c;
       color: #ecfeff;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Hardware-accelerated silky deep underwater gradient */
+    /* Silky hardware-accelerated deep underwater gradient (no banding/rippling) */
     .water-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, #07223d 0%, #05172d 48%, #030e1c 100%);
+      background:
+        radial-gradient(ellipse 110% 70% at 50% 0%, #0a2947 0%, #05182e 52%, #020b17 100%);
     }
 
     .water-bg-breathe {
@@ -41,19 +42,19 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 92% 62% at 50% -12%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, rgba(3, 14, 28, 0) 100%),
-        linear-gradient(180deg, #0b3052 0%, #071e3a 52%, #041222 100%);
-      opacity: 0.35;
+        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, rgba(2, 11, 23, 0) 100%),
+        linear-gradient(180deg, #0c3357 0%, #061d36 52%, #030e1c 100%);
+      opacity: 0.32;
       will-change: opacity;
-      animation: waterBreathe 12s ease-in-out infinite;
+      animation: waterBreathe 13s ease-in-out infinite;
     }
 
     @keyframes waterBreathe {
-      0%, 100% { opacity: 0.22; }
-      50% { opacity: 0.85; }
+      0%, 100% { opacity: 0.20; }
+      50% { opacity: 0.82; }
     }
 
-    /* Fullscreen interactive water canvas */
+    /* Fullscreen interactive water surface */
     #pillowCanvas {
       position: fixed;
       inset: 0;
@@ -66,7 +67,7 @@
       background: transparent;
     }
 
-    /* Minimalist single-row top header */
+    /* Minimalist single-row header — pointer-events: none so it never blocks water touches */
     .pillow-header {
       position: fixed;
       top: 0;
@@ -79,7 +80,7 @@
       justify-content: space-between;
       gap: 6px;
       padding: max(8px, env(safe-area-inset-top)) 10px 8px 12px;
-      background: linear-gradient(180deg, rgba(4, 19, 34, 0.72) 0%, rgba(4, 19, 34, 0.14) 100%);
+      background: linear-gradient(180deg, rgba(3, 15, 29, 0.72) 0%, rgba(3, 15, 29, 0.12) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(148, 226, 255, 0.08);
@@ -92,7 +93,7 @@
       }
     }
 
-    /* Brand wordmark */
+    /* Left: Brand wordmark */
     .brand {
       display: flex;
       align-items: center;
@@ -130,7 +131,7 @@
       .brand-title { font-size: 15px; }
     }
 
-    /* Center pill buttons: HOLD & HD */
+    /* Center: Compact pill toggles (HOLD & HD) */
     .header-toggles {
       display: flex;
       align-items: center;
@@ -163,7 +164,7 @@
     .hold-btn {
       gap: 5px;
       padding: 0 9px;
-      border: 1px solid rgba(140, 215, 240, 0.2);
+      border: 1px solid rgba(140, 215, 240, 0.20);
       background: rgba(7, 25, 48, 0.48);
       color: rgba(207, 250, 254, 0.74);
     }
@@ -202,7 +203,7 @@
     }
 
     .hd-btn.eco {
-      background: rgba(148, 163, 184, 0.1);
+      background: rgba(148, 163, 184, 0.10);
       border-color: rgba(148, 163, 184, 0.28);
       color: rgba(148, 163, 184, 0.72);
       box-shadow: none;
@@ -215,7 +216,7 @@
       .hd-btn { padding: 0 10px; }
     }
 
-    /* Right rotary knobs */
+    /* Right: Three compact rotary knobs */
     .controls {
       display: flex;
       align-items: center;
@@ -277,7 +278,7 @@
 
     .knob-label {
       font-size: 8px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: rgba(207, 250, 254, 0.78);
       font-weight: 500;
     }
@@ -293,7 +294,7 @@
       .knob-label, .knob-value { font-size: 9px; }
     }
 
-    /* Centered English startup hint */
+    /* Center English startup prompt */
     #startHint {
       position: fixed;
       inset: 0;
@@ -318,8 +319,8 @@
       font-weight: 200;
       letter-spacing: 0.36em;
       text-transform: uppercase;
-      color: rgba(215, 248, 255, 0.52);
-      text-shadow: 0 0 22px rgba(103, 232, 249, 0.36);
+      color: rgba(215, 248, 255, 0.50);
+      text-shadow: 0 0 22px rgba(103, 232, 249, 0.34);
       animation: breatheHint 5s ease-in-out infinite;
     }
 
@@ -331,11 +332,11 @@
 </head>
 <body>
 
-  <!-- Smooth hardware-accelerated underwater gradient -->
+  <!-- Silky underwater gradient -->
   <div class="water-bg"></div>
   <div class="water-bg-breathe"></div>
 
-  <!-- Interactive water surface -->
+  <!-- Interactive water canvas -->
   <canvas id="pillowCanvas"></canvas>
 
   <!-- Minimalist single-row header -->
@@ -354,7 +355,7 @@
     </div>
 
     <div class="controls">
-      <!-- SHINE (Filter Cutoff: 120 Hz - 10,000 Hz, default 2400 Hz) -->
+      <!-- SHINE (Lowpass Cutoff: 120 Hz - 10 kHz, default 2.4 kHz) -->
       <div id="shineKnob" class="knob-container" role="slider" aria-label="Shine Filter Cutoff" aria-valuemin="120" aria-valuemax="10000" aria-valuenow="2400">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
@@ -383,7 +384,7 @@
         </div>
       </div>
 
-      <!-- DEEP (Reverb Mix & Depth: 5% - 92%, default 60%) -->
+      <!-- DEEP (Algorithmic Reverb Wet Mix: 5% - 92%, default 60%) -->
       <div id="deepKnob" class="knob-container" role="slider" aria-label="Deep Reverb Mix" aria-valuemin="5" aria-valuemax="92" aria-valuenow="60">
         <div class="knob-ring">
           <svg class="knob-svg" viewBox="0 0 64 64">
@@ -453,7 +454,7 @@
       'use strict';
 
       /* ======================================================================
-       * 1. UTILITIES & SCALE (D LYDIAN)
+       * 1. UTILITIES & D LYDIAN SCALE
        * ====================================================================== */
       const D_LYDIAN_LOWER_HZ = [
         73.42,   // D2
@@ -471,11 +472,11 @@
       }
 
       /**
-       * Equal-power harmonic morph between lower (D2-C#3) and upper (D3-C#4) octaves
-       * across a wide vertical zone (y = 0.15 top -> y = 0.85 bottom).
+       * Equal-power harmonic crossfade between lower (D2-C#3) and upper (D3-C#4) octaves.
+       * Top of screen -> upper octave (1), bottom of screen -> lower octave (0).
        */
       function computeOctaveMix(yNorm) {
-        const t = clamp((0.85 - yNorm) / 0.70, 0, 1); // 1 = upper, 0 = lower
+        const t = clamp((0.86 - yNorm) / 0.72, 0, 1);
         return {
           t,
           upper: Math.sin(t * Math.PI * 0.5),
@@ -486,46 +487,49 @@
       /**
        * Maps hold duration (seconds) to release tail (seconds):
        * - Short tap (< 0.2s): ~2.5s
-       * - Medium hold (1.0 - 2.0s): ~8s
+       * - Medium hold (1.0 - 2.5s): ~8 - 12s
        * - Long hold (4.0s+): 22 - 25s
        */
       function computeReleaseSeconds(holdSec) {
         if (holdSec < 0.2) return 2.5;
-        if (holdSec < 1.5) {
-          const t = (holdSec - 0.2) / 1.3;
+        if (holdSec < 1.0) {
+          const t = (holdSec - 0.2) / 0.8;
           return 2.5 + t * 5.5; // 2.5s -> 8.0s
         }
+        if (holdSec < 2.5) {
+          const t = (holdSec - 1.0) / 1.5;
+          return 8.0 + t * 4.0; // 8.0s -> 12.0s
+        }
         if (holdSec < 4.0) {
-          const t = (holdSec - 1.5) / 2.5;
-          return 8.0 + t * 14.0; // 8.0s -> 22.0s
+          const t = (holdSec - 2.5) / 1.5;
+          return 12.0 + t * 10.0; // 12.0s -> 22.0s
         }
         const extra = clamp((holdSec - 4.0) / 4.0, 0, 1);
         return 22.0 + extra * 3.0; // 22.0s -> 25.0s
       }
 
       /* ======================================================================
-       * 2. BULLETPROOF MOBILE-OPTIMIZED WEB AUDIO ENGINE
+       * 2. LIGHTWEIGHT MOBILE-OPTIMIZED WEB AUDIO ENGINE
        * ====================================================================== */
       class PadVoice {
-        constructor(engine, id, baseFreq, pan, yNorm, isHD) {
+        constructor(engine, id, baseFreq, pan, yNorm) {
           this.engine = engine;
           this.ctx = engine.ctx;
           this.id = id;
-          this.baseFreq = baseFreq;
-          this.isHD = isHD;
           this.released = false;
           this.disposed = false;
           this.cleanupTimer = null;
           this.startTimeMs = performance.now();
+          this.oscs = [];
 
           const now = this.ctx.currentTime;
           const mix = computeOctaveMix(yNorm);
 
-          // Envelope gain (safe non-zero floor)
+          // Per-voice envelope gain (safe non-zero floor)
           this.envGain = this.ctx.createGain();
           this.envGain.gain.setValueAtTime(0.0001, now);
 
-          // Equal-power octave crossfade buses (lower D2-C#3 & upper D3-C#4)
+          // Equal-power harmonic octave crossfade buses
           this.lowerGain = this.ctx.createGain();
           this.lowerGain.gain.setValueAtTime(mix.lower, now);
           this.lowerGain.connect(this.envGain);
@@ -534,7 +538,7 @@
           this.upperGain.gain.setValueAtTime(mix.upper, now);
           this.upperGain.connect(this.envGain);
 
-          // Tremolo modulation stage connected to shared 5.8 Hz LFO
+          // Tremolo stage driven by single shared 5.8 Hz LFO
           this.tremoloGain = this.ctx.createGain();
           this.tremoloGain.gain.setValueAtTime(1.0, now);
 
@@ -551,54 +555,981 @@
             this.panner.pan.setValueAtTime(clamp(pan, -0.75, 0.75), now);
           }
 
-          this.oscs = [];
+          // Lower octave warm PeriodicWave oscillator (D2 - C#3)
+          const lowOsc = this.ctx.createOscillator();
+          if (engine.warmWave) {
+            lowOsc.setPeriodicWave(engine.warmWave);
+          } else {
+            lowOsc.type = 'triangle';
+          }
+          lowOsc.frequency.setValueAtTime(baseFreq, now);
+          const lowG = this.ctx.createGain();
+          lowG.gain.setValueAtTime(0.46, now);
+          lowOsc.connect(lowG);
+          lowG.connect(this.lowerGain);
+          lowOsc.start(now);
+          this.oscs.push(lowOsc);
 
-          // Lower octave primary warm triangle
-          const lowOsc1 = this.ctx.createOscillator();
-          lowOsc1.type = 'triangle';
-          lowOsc1.frequency.setValueAtTime(baseFreq, now);
-          const lowG1 = this.ctx.createGain();
-          lowG1.gain.setValueAtTime(isHD ? 0.34 : 0.44, now);
-          lowOsc1.connect(lowG1);
-          lowG1.connect(this.lowerGain);
-          lowOsc1.start(now);
-          this.oscs.push(lowOsc1);
+          // Upper octave warm PeriodicWave oscillator (D3 - C#4, pure harmonic 2x)
+          const highOsc = this.ctx.createOscillator();
+          if (engine.warmWave) {
+            highOsc.setPeriodicWave(engine.warmWave);
+          } else {
+            highOsc.type = 'triangle';
+          }
+          highOsc.frequency.setValueAtTime(baseFreq * 2.0, now);
+          highOsc.detune.setValueAtTime(3.2, now);
+          const highG = this.ctx.createGain();
+          highG.gain.setValueAtTime(0.44, now);
+          highOsc.connect(highG);
+          highG.connect(this.upperGain);
+          highOsc.start(now);
+          this.oscs.push(highOsc);
 
-          // Upper octave primary warm triangle (phase-locked 2x harmonic)
-          const highOsc1 = this.ctx.createOscillator();
-          highOsc1.type = 'triangle';
-          highOsc1.frequency.setValueAtTime(baseFreq * 2.0, now);
-          const highG1 = this.ctx.createGain();
-          highG1.gain.setValueAtTime(isHD ? 0.32 : 0.42, now);
-          highOsc1.connect(highG1);
-          highG1.connect(this.upperGain);
-          highOsc1.start(now);
-          this.oscs.push(highOsc1);
-
-          // HD mode adds gently detuned sine layers to both octaves for lush underwater warmth
-          if (isHD) {
-            const lowOsc2 = this.ctx.createOscillator();
-            lowOsc2.type = 'sine';
-            lowOsc2.frequency.setValueAtTime(baseFreq, now);
-            lowOsc2.detune.setValueAtTime(5.5, now);
-            const lowG2 = this.ctx.createGain();
-            lowG2.gain.setValueAtTime(0.30, now);
-            lowOsc2.connect(lowG2);
-            lowG2.connect(this.lowerGain);
-            lowOsc2.start(now);
-            this.oscs.push(lowOsc2);
-
-            const highOsc2 = this.ctx.createOscillator();
-            highOsc2.type = 'sine';
-            highOsc2.frequency.setValueAtTime(baseFreq * 2.0, now);
-            highOsc2.detune.setValueAtTime(-5.0, now);
-            const highG2 = this.ctx.createGain();
-            highG2.gain.setValueAtTime(0.28, now);
-            highOsc2.connect(highG2);
-            highG2.connect(this.upperGain);
-            highOsc2.start(now);
-            this.oscs.push(highOsc2);
+          // Route: envGain -> tremoloGain -> panner -> voiceBus
+          this.envGain.connect(this.tremoloGain);
+          if (this.panner) {
+            this.tremoloGain.connect(this.panner);
+            this.panner.connect(engine.voiceBus);
+          } else {
+            this.tremoloGain.connect(engine.voiceBus);
           }
 
-          // Connect voice -> tremolo -> panner -> voiceBus
-          t
+          // Soft ~0.85s pillowy attack
+          this.envGain.gain.linearRampToValueAtTime(0.36, now + 0.85);
+        }
+
+        update(pan, yNorm) {
+          if (this.released || this.disposed) return;
+          try {
+            const now = this.ctx.currentTime;
+            if (this.panner) {
+              this.panner.pan.setTargetAtTime(clamp(pan, -0.75, 0.75), now, 0.12);
+            }
+            if (typeof yNorm === 'number' && Number.isFinite(yNorm)) {
+              const mix = computeOctaveMix(yNorm);
+              // Smooth 0.3s harmonic crossfade between lower and upper octaves
+              this.lowerGain.gain.setTargetAtTime(mix.lower, now, 0.30);
+              this.upperGain.gain.setTargetAtTime(mix.upper, now, 0.30);
+            }
+          } catch (_) {}
+        }
+
+        setTremolo(depth) {
+          if (this.released || this.disposed) return;
+          try {
+            const now = this.ctx.currentTime;
+            const d = clamp(depth, 0, 0.28);
+            this.lfoDepthGain.gain.setTargetAtTime(d, now, 0.08);
+            this.tremoloGain.gain.setTargetAtTime(1.0 - d * 0.35, now, 0.08);
+          } catch (_) {}
+        }
+
+        steal() {
+          if (this.disposed) return;
+          this.released = true;
+          if (this.cleanupTimer) {
+            clearTimeout(this.cleanupTimer);
+            this.cleanupTimer = null;
+          }
+          try {
+            const now = this.ctx.currentTime;
+            const currentGain = clamp(this.envGain.gain.value, 0.0001, 1.0);
+            this.envGain.gain.cancelScheduledValues(now);
+            this.envGain.gain.setValueAtTime(currentGain, now);
+            this.envGain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+          } catch (_) {}
+          this.cleanupTimer = setTimeout(() => this.dispose(), 160);
+        }
+
+        release(overrideSeconds) {
+          if (this.released) return overrideSeconds || 2.5;
+          this.released = true;
+
+          const holdSec = (performance.now() - this.startTimeMs) / 1000;
+          const releaseSec = (typeof overrideSeconds === 'number' && Number.isFinite(overrideSeconds))
+            ? overrideSeconds
+            : computeReleaseSeconds(holdSec);
+
+          try {
+            const now = this.ctx.currentTime;
+            const tau = Math.max(0.2, releaseSec / 5.0);
+
+            this.lfoDepthGain.gain.setTargetAtTime(0.0, now, 0.25);
+            this.tremoloGain.gain.setTargetAtTime(1.0, now, 0.25);
+
+            const currentGain = clamp(this.envGain.gain.value, 0.0001, 1.0);
+            this.envGain.gain.cancelScheduledValues(now);
+            this.envGain.gain.setValueAtTime(currentGain, now);
+            this.envGain.gain.setTargetAtTime(0.0001, now, tau);
+          } catch (_) {}
+
+          const cleanupMs = Math.ceil((releaseSec + 1.2) * 1000);
+          this.cleanupTimer = setTimeout(() => this.dispose(), cleanupMs);
+          return releaseSec;
+        }
+
+        dispose() {
+          if (this.disposed) return;
+          this.disposed = true;
+          if (this.cleanupTimer) {
+            clearTimeout(this.cleanupTimer);
+            this.cleanupTimer = null;
+          }
+          for (let i = 0; i < this.oscs.length; i++) {
+            try { this.oscs[i].stop(); } catch (_) {}
+            try { this.oscs[i].disconnect(); } catch (_) {}
+          }
+          try { this.engine.globalLfo.disconnect(this.lfoDepthGain); } catch (_) {}
+          try { this.lfoDepthGain.disconnect(); } catch (_) {}
+          try { this.lowerGain.disconnect(); } catch (_) {}
+          try { this.upperGain.disconnect(); } catch (_) {}
+          try { this.envGain.disconnect(); } catch (_) {}
+          try { this.tremoloGain.disconnect(); } catch (_) {}
+          try { if (this.panner) this.panner.disconnect(); } catch (_) {}
+          this.engine.removeVoiceRef(this.id);
+        }
+      }
+
+      class PillowAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.initialized = false;
+          this.unlocked = false;
+          this.warmWave = null;
+          this.voices = new Map();
+          this.voiceOrder = [];
+          this.hdMode = true;
+          this.maxVoices = 8;
+          this.cutoffHz = 2400;
+          this.reverbMix = 0.60;
+          this.volume = 0.75;
+        }
+
+        unlock() {
+          try {
+            if (typeof navigator !== 'undefined' && navigator.audioSession) {
+              try { navigator.audioSession.type = 'playback'; } catch (_) {}
+            }
+
+            if (!this.initialized) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return;
+
+              try {
+                this.ctx = new AudioCtx({ latencyHint: 'playback' });
+              } catch (_) {
+                this.ctx = new AudioCtx();
+              }
+
+              const now = this.ctx.currentTime;
+
+              // Warm custom PeriodicWave (fundamental + soft 2nd & 3rd harmonics)
+              try {
+                const real = new Float32Array([0, 0, 0, 0, 0]);
+                const imag = new Float32Array([0, 1.0, 0.24, 0.11, 0.04]);
+                this.warmWave = this.ctx.createPeriodicWave(real, imag);
+              } catch (_) {
+                this.warmWave = null;
+              }
+
+              // Single shared 5.8 Hz tremolo LFO
+              this.globalLfo = this.ctx.createOscillator();
+              this.globalLfo.type = 'sine';
+              this.globalLfo.frequency.setValueAtTime(5.8, now);
+              this.globalLfo.start(now);
+
+              // Voice sum bus -> Global lowpass filter (SHINE)
+              this.voiceBus = this.ctx.createGain();
+              this.voiceBus.gain.setValueAtTime(0.90, now);
+
+              this.masterFilter = this.ctx.createBiquadFilter();
+              this.masterFilter.type = 'lowpass';
+              this.masterFilter.frequency.setValueAtTime(this.cutoffHz, now);
+              this.masterFilter.Q.setValueAtTime(0.85, now);
+
+              // Dry & Wet reverb buses
+              this.dryGain = this.ctx.createGain();
+              this.wetGain = this.ctx.createGain();
+
+              // Lightweight 3-line damped feedback delay network (NO ConvolverNode)
+              const delayTimes = [0.19, 0.31, 0.47];
+              this.reverbTaps = delayTimes.map((t) => {
+                const delay = this.ctx.createDelay(1.0);
+                delay.delayTime.setValueAtTime(t, now);
+
+                const damp = this.ctx.createBiquadFilter();
+                damp.type = 'lowpass';
+                damp.frequency.setValueAtTime(2100, now);
+
+                const fb = this.ctx.createGain();
+                fb.gain.setValueAtTime(0.45, now);
+
+                const outGain = this.ctx.createGain();
+                outGain.gain.setValueAtTime(0.38, now);
+
+                this.masterFilter.connect(delay);
+                delay.connect(damp);
+                damp.connect(fb);
+                fb.connect(delay);
+                damp.connect(outGain);
+                outGain.connect(this.wetGain);
+
+                return { delay, damp, fb, outGain };
+              });
+
+              // DynamicsCompressor -> Master Gain (VOLUME) -> destination
+              this.compressor = this.ctx.createDynamicsCompressor();
+              this.compressor.threshold.setValueAtTime(-12, now);
+              this.compressor.knee.setValueAtTime(22, now);
+              this.compressor.ratio.setValueAtTime(4.0, now);
+              this.compressor.attack.setValueAtTime(0.02, now);
+              this.compressor.release.setValueAtTime(0.25, now);
+
+              this.masterGain = this.ctx.createGain();
+              this.masterGain.gain.setValueAtTime(this.volume * 0.85, now);
+
+              this.voiceBus.connect(this.masterFilter);
+              this.masterFilter.connect(this.dryGain);
+              this.dryGain.connect(this.compressor);
+              this.wetGain.connect(this.compressor);
+              this.compressor.connect(this.masterGain);
+              this.masterGain.connect(this.ctx.destination);
+
+              this.applyReverbParams(now, true);
+              this.initialized = true;
+            }
+
+            if (this.ctx && this.ctx.state !== 'running') {
+              this.ctx.resume();
+            }
+
+            // Silent 1-sample buffer trigger for iOS Safari unlock
+            if (this.ctx && !this.unlocked) {
+              const silentBuf = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
+              const src = this.ctx.createBufferSource();
+              src.buffer = silentBuf;
+              src.connect(this.ctx.destination);
+              src.start(0);
+              this.unlocked = true;
+            }
+          } catch (_) {
+            // Never allow audio quirks to break touch visuals
+          }
+        }
+
+        applyReverbParams(now, immediate) {
+          if (!this.dryGain || !this.wetGain || !this.reverbTaps) return;
+          try {
+            const mix = clamp(this.reverbMix, 0.05, 0.92);
+            const dry = clamp(1.0 - mix * 0.65, 0.22, 0.96);
+            const wet = mix * 0.78;
+            const fb = clamp(0.26 + mix * 0.42, 0.26, 0.66);
+
+            if (immediate) {
+              this.dryGain.gain.setValueAtTime(dry, now);
+              this.wetGain.gain.setValueAtTime(wet, now);
+            } else {
+              this.dryGain.gain.setTargetAtTime(dry, now, 0.05);
+              this.wetGain.gain.setTargetAtTime(wet, now, 0.05);
+            }
+
+            for (let i = 0; i < this.reverbTaps.length; i++) {
+              const tap = this.reverbTaps[i];
+              const disableThird = (!this.hdMode && i === 2);
+              const tapFb = disableThird ? 0.0001 : fb;
+              const tapOut = disableThird ? 0.0001 : 0.38;
+              if (immediate) {
+                tap.fb.gain.setValueAtTime(tapFb, now);
+                tap.outGain.gain.setValueAtTime(tapOut, now);
+              } else {
+                tap.fb.gain.setTargetAtTime(tapFb, now, 0.06);
+                tap.outGain.gain.setTargetAtTime(tapOut, now, 0.06);
+              }
+            }
+          } catch (_) {}
+        }
+
+        setHDMode(enabled, onEvictCallback) {
+          this.hdMode = !!enabled;
+          this.maxVoices = this.hdMode ? 8 : 4;
+          if (this.ctx && this.initialized) {
+            this.applyReverbParams(this.ctx.currentTime, false);
+          }
+          while (this.voiceOrder.length > this.maxVoices) {
+            let stealIdx = this.voiceOrder.findIndex((id) => {
+              const v = this.voices.get(id);
+              return v && v.released;
+            });
+            if (stealIdx === -1) stealIdx = 0;
+            const oldestId = this.voiceOrder.splice(stealIdx, 1)[0];
+            const oldVoice = this.voices.get(oldestId);
+            if (oldVoice) {
+              oldVoice.steal();
+              this.voices.delete(oldestId);
+              if (onEvictCallback) onEvictCallback(oldestId, 0.2);
+            }
+          }
+        }
+
+        removeVoiceRef(voiceId) {
+          this.voices.delete(voiceId);
+          this.voiceOrder = this.voiceOrder.filter((id) => id !== voiceId);
+        }
+
+        getBaseFreqFromX(xNorm) {
+          const idx = Math.min(
+            D_LYDIAN_LOWER_HZ.length - 1,
+            Math.floor(clamp(xNorm, 0, 0.9999) * D_LYDIAN_LOWER_HZ.length)
+          );
+          return D_LYDIAN_LOWER_HZ[idx];
+        }
+
+        startVoice(voiceId, xNorm, yNorm, onEvictCallback) {
+          this.unlock();
+          if (!this.ctx || !this.initialized) return null;
+
+          try {
+            while (this.voiceOrder.length >= this.maxVoices) {
+              let stealIdx = this.voiceOrder.findIndex((id) => {
+                const v = this.voices.get(id);
+                return v && v.released;
+              });
+              if (stealIdx === -1) stealIdx = 0;
+              const oldestId = this.voiceOrder.splice(stealIdx, 1)[0];
+              const oldVoice = this.voices.get(oldestId);
+              if (oldVoice) {
+                oldVoice.steal();
+                this.voices.delete(oldestId);
+                if (onEvictCallback) onEvictCallback(oldestId, 0.2);
+              }
+            }
+
+            const baseFreq = this.getBaseFreqFromX(xNorm);
+            const pan = (xNorm - 0.5) * 1.25;
+            const voice = new PadVoice(this, voiceId, baseFreq, pan, yNorm);
+            this.voices.set(voiceId, voice);
+            this.voiceOrder.push(voiceId);
+            return voice;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        updateVoice(voiceId, xNorm, yNorm) {
+          const voice = this.voices.get(voiceId);
+          if (voice) voice.update((xNorm - 0.5) * 1.25, yNorm);
+        }
+
+        setVoiceTremolo(voiceId, depth) {
+          const voice = this.voices.get(voiceId);
+          if (voice) voice.setTremolo(depth);
+        }
+
+        stopVoice(voiceId, overrideSeconds) {
+          const voice = this.voices.get(voiceId);
+          if (voice) return voice.release(overrideSeconds);
+          return overrideSeconds || 2.5;
+        }
+
+        setCutoff(hz) {
+          this.cutoffHz = clamp(hz, 120, 10000);
+          if (this.masterFilter && this.ctx) {
+            try {
+              this.masterFilter.frequency.setTargetAtTime(this.cutoffHz, this.ctx.currentTime, 0.04);
+            } catch (_) {}
+          }
+        }
+
+        setReverbMix(mix) {
+          this.reverbMix = clamp(mix, 0.05, 0.92);
+          if (this.ctx && this.initialized) {
+            this.applyReverbParams(this.ctx.currentTime, false);
+          }
+        }
+
+        setVolume(val) {
+          this.volume = clamp(val, 0, 1);
+          if (this.masterGain && this.ctx) {
+            try {
+              this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.85), this.ctx.currentTime, 0.03);
+            } catch (_) {}
+          }
+        }
+      }
+
+      const audioEngine = new PillowAudioEngine();
+
+      // Track last touch timestamp to ignore synthetic mouse events within 500ms
+      let lastTouchTime = 0;
+      const isSyntheticMouse = () => (performance.now() - lastTouchTime) < 500;
+
+      /* ======================================================================
+       * 3. EXPLICIT TOUCH + MOUSE ROTARY KNOBS (SHINE, DEEP, VOLUME)
+       * ====================================================================== */
+      class RotaryKnob {
+        constructor(el, opts) {
+          this.el = el;
+          this.arc = el.querySelector('.knob-arc');
+          this.pointer = el.querySelector('.knob-pointer');
+          this.valueEl = opts.valueEl;
+          this.norm = opts.initialNorm;
+          this.onChange = opts.onChange;
+          this.format = opts.format;
+          this.arcLength = 113.1;
+
+          this.activeTouchId = null;
+          this.mouseDragging = false;
+          this.startY = 0;
+          this.startNorm = this.norm;
+
+          this.render();
+          this.bindEvents();
+        }
+
+        setNorm(n) {
+          this.norm = clamp(n, 0, 1);
+          this.render();
+          this.onChange(this.norm);
+        }
+
+        render() {
+          this.arc.style.strokeDashoffset = (this.arcLength * (1 - this.norm)).toFixed(2);
+          const angle = -135 + this.norm * 270;
+          this.pointer.setAttribute('transform', `rotate(${angle.toFixed(1)} 32 32)`);
+          if (this.valueEl) this.valueEl.textContent = this.format(this.norm);
+        }
+
+        bindEvents() {
+          // Touch drag
+          this.el.addEventListener('touchstart', (e) => {
+            lastTouchTime = performance.now();
+            e.stopPropagation();
+            e.preventDefault();
+            audioEngine.unlock();
+            if (e.changedTouches.length > 0 && this.activeTouchId === null) {
+              const t = e.changedTouches[0];
+              this.activeTouchId = t.identifier;
+              this.startY = t.clientY;
+              this.startNorm = this.norm;
+              this.el.classList.add('active');
+            }
+          }, { passive: false });
+
+          window.addEventListener('touchmove', (e) => {
+            if (this.activeTouchId === null) return;
+            lastTouchTime = performance.now();
+            for (let i = 0; i < e.changedTouches.length; i++) {
+              const t = e.changedTouches[i];
+              if (t.identifier === this.activeTouchId) {
+                e.preventDefault();
+                this.setNorm(this.startNorm + (this.startY - t.clientY) / 140);
+                break;
+              }
+            }
+          }, { passive: false });
+
+          const endTouch = (e) => {
+            if (this.activeTouchId === null) return;
+            lastTouchTime = performance.now();
+            for (let i = 0; i < e.changedTouches.length; i++) {
+              if (e.changedTouches[i].identifier === this.activeTouchId) {
+                this.activeTouchId = null;
+                this.el.classList.remove('active');
+                break;
+              }
+            }
+          };
+          window.addEventListener('touchend', endTouch, { passive: true });
+          window.addEventListener('touchcancel', endTouch, { passive: true });
+
+          // Mouse drag
+          this.el.addEventListener('mousedown', (e) => {
+            if (isSyntheticMouse()) return;
+            e.stopPropagation();
+            e.preventDefault();
+            audioEngine.unlock();
+            this.mouseDragging = true;
+            this.startY = e.clientY;
+            this.startNorm = this.norm;
+            this.el.classList.add('active');
+          });
+
+          window.addEventListener('mousemove', (e) => {
+            if (!this.mouseDragging) return;
+            e.preventDefault();
+            this.setNorm(this.startNorm + (this.startY - e.clientY) / 140);
+          });
+
+          window.addEventListener('mouseup', () => {
+            if (!this.mouseDragging) return;
+            this.mouseDragging = false;
+            this.el.classList.remove('active');
+          });
+
+          // Mouse wheel
+          this.el.addEventListener('wheel', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            audioEngine.unlock();
+            this.setNorm(this.norm + (e.deltaY < 0 ? 0.04 : -0.04));
+          }, { passive: false });
+        }
+      }
+
+      const MIN_SHINE = 120;
+      const MAX_SHINE = 10000;
+      const normToHz = (n) => MIN_SHINE * Math.pow(MAX_SHINE / MIN_SHINE, n);
+      const hzToNorm = (hz) => Math.log(hz / MIN_SHINE) / Math.log(MAX_SHINE / MIN_SHINE);
+
+      new RotaryKnob(document.getElementById('shineKnob'), {
+        valueEl: document.getElementById('shineValue'),
+        initialNorm: hzToNorm(2400),
+        format: (n) => {
+          const hz = normToHz(n);
+          return hz >= 1000 ? `${(hz / 1000).toFixed(1)} kHz` : `${Math.round(hz)} Hz`;
+        },
+        onChange: (n) => audioEngine.setCutoff(normToHz(n))
+      });
+
+      const MIN_DEEP = 0.05;
+      const MAX_DEEP = 0.92;
+      const normToDeep = (n) => MIN_DEEP + n * (MAX_DEEP - MIN_DEEP);
+      const deepToNorm = (d) => (d - MIN_DEEP) / (MAX_DEEP - MIN_DEEP);
+
+      new RotaryKnob(document.getElementById('deepKnob'), {
+        valueEl: document.getElementById('deepValue'),
+        initialNorm: deepToNorm(0.60),
+        format: (n) => `${Math.round(normToDeep(n) * 100)}%`,
+        onChange: (n) => audioEngine.setReverbMix(normToDeep(n))
+      });
+
+      new RotaryKnob(document.getElementById('volumeKnob'), {
+        valueEl: document.getElementById('volumeValue'),
+        initialNorm: 0.75,
+        format: (n) => `${Math.round(n * 100)}%`,
+        onChange: (n) => audioEngine.setVolume(n)
+      });
+
+      /* ======================================================================
+       * 4. CANVAS VISUALS, PRE-RENDERED SPRITES & EXPLICIT TOUCH/MOUSE INPUT
+       * ====================================================================== */
+      const canvas = document.getElementById('pillowCanvas');
+      const ctx = canvas.getContext('2d');
+      const startHint = document.getElementById('startHint');
+      const holdBtn = document.getElementById('holdBtn');
+      const hdBtn = document.getElementById('hdBtn');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let isHD = true;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let hasInteracted = false;
+      let holdActive = false;
+      let voiceCounter = 1;
+
+      function createGlowSprite(isUpper) {
+        const size = 256;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        const half = size * 0.5;
+        const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+
+        if (isUpper) {
+          // Pearlescent cyan for upper octave
+          grad.addColorStop(0, 'rgba(225, 250, 255, 0.92)');
+          grad.addColorStop(0.24, 'rgba(120, 232, 250, 0.48)');
+          grad.addColorStop(0.55, 'rgba(56, 172, 232, 0.16)');
+          grad.addColorStop(0.82, 'rgba(24, 92, 168, 0.04)');
+          grad.addColorStop(1, 'rgba(10, 30, 68, 0)');
+        } else {
+          // Deep indigo-teal for lower octave
+          grad.addColorStop(0, 'rgba(175, 236, 252, 0.88)');
+          grad.addColorStop(0.26, 'rgba(62, 178, 224, 0.46)');
+          grad.addColorStop(0.58, 'rgba(52, 98, 206, 0.16)');
+          grad.addColorStop(0.84, 'rgba(28, 48, 128, 0.04)');
+          grad.addColorStop(1, 'rgba(10, 20, 60, 0)');
+        }
+
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, size, size);
+        return off;
+      }
+
+      const upperSprite = createGlowSprite(true);
+      const lowerSprite = createGlowSprite(false);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = isHD ? Math.min(window.devicePixelRatio || 1, 2) : 0.5;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Active touches keyed by 't_' + touch.identifier or 'mouse'
+      const activeTouches = new Map();
+      // Latched clouds while HOLD is active: voiceId -> cloud
+      const latchedClouds = new Map();
+      // Fading clouds synced with release tail
+      const fadingClouds = [];
+      // Soft bioluminescent trail wisps
+      const trailPuffs = [];
+
+      function handleVoiceEvicted(evictedVoiceId, fadeSec) {
+        const now = performance.now();
+        const latched = latchedClouds.get(evictedVoiceId);
+        if (latched) {
+          fadingClouds.push({
+            x: latched.x,
+            y: latched.y,
+            radius: latched.radius,
+            charge: latched.charge,
+            upperMix: latched.upperMix,
+            releaseTime: now,
+            durationMs: Math.max(160, (fadeSec || 0.2) * 1000)
+          });
+          latchedClouds.delete(evictedVoiceId);
+        }
+      }
+
+      // Header buttons: explicit touchstart & mousedown with stopPropagation
+      function toggleHold() {
+        audioEngine.unlock();
+        holdActive = !holdActive;
+        holdBtn.classList.toggle('active', holdActive);
+        holdBtn.setAttribute('aria-pressed', String(holdActive));
+
+        if (!holdActive && latchedClouds.size > 0) {
+          const now = performance.now();
+          for (const [voiceId, cloud] of latchedClouds.entries()) {
+            const releaseSec = audioEngine.stopVoice(voiceId, 6.5);
+            fadingClouds.push({
+              x: cloud.x,
+              y: cloud.y,
+              radius: cloud.radius,
+              charge: cloud.charge,
+              upperMix: cloud.upperMix,
+              releaseTime: now,
+              durationMs: releaseSec * 1000
+            });
+          }
+          latchedClouds.clear();
+        }
+      }
+
+      holdBtn.addEventListener('touchstart', (e) => {
+        lastTouchTime = performance.now();
+        e.stopPropagation();
+        e.preventDefault();
+        toggleHold();
+      }, { passive: false });
+
+      holdBtn.addEventListener('mousedown', (e) => {
+        if (isSyntheticMouse()) return;
+        e.stopPropagation();
+        e.preventDefault();
+        toggleHold();
+      });
+
+      function toggleHD() {
+        audioEngine.unlock();
+        isHD = !isHD;
+        hdBtn.classList.toggle('eco', !isHD);
+        hdBtn.setAttribute('aria-pressed', String(isHD));
+        audioEngine.setHDMode(isHD, handleVoiceEvicted);
+        resizeCanvas();
+      }
+
+      hdBtn.addEventListener('touchstart', (e) => {
+        lastTouchTime = performance.now();
+        e.stopPropagation();
+        e.preventDefault();
+        toggleHD();
+      }, { passive: false });
+
+      hdBtn.addEventListener('mousedown', (e) => {
+        if (isSyntheticMouse()) return;
+        e.stopPropagation();
+        e.preventDefault();
+        toggleHD();
+      });
+
+      // Unified water interaction handlers
+      function beginWaterInput(inputId, x, y) {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          startHint.classList.add('hidden-hint');
+        }
+
+        audioEngine.unlock();
+        const now = performance.now();
+        const xNorm = clamp(x / width, 0, 1);
+        const yNorm = clamp(y / height, 0, 1);
+        const mix = computeOctaveMix(yNorm);
+        const voiceId = `v_${voiceCounter++}`;
+
+        activeTouches.set(inputId, {
+          voiceId,
+          x,
+          y,
+          lastX: x,
+          lastY: y,
+          lastTrailX: x,
+          lastTrailY: y,
+          lastDx: 0,
+          lastDy: 0,
+          upperMix: mix.t,
+          startTime: now,
+          lastMoveTime: now,
+          vibeEnergy: 0
+        });
+
+        audioEngine.startVoice(voiceId, xNorm, yNorm, handleVoiceEvicted);
+      }
+
+      function moveWaterInput(inputId, x, y) {
+        const touch = activeTouches.get(inputId);
+        if (!touch) return;
+
+        const now = performance.now();
+        const dx = x - touch.lastX;
+        const dy = y - touch.lastY;
+        const dist = Math.hypot(dx, dy);
+
+        const xNorm = clamp(x / width, 0, 1);
+        const yNorm = clamp(y / height, 0, 1);
+        const mix = computeOctaveMix(yNorm);
+        touch.upperMix = mix.t;
+
+        // Detect rapid small oscillating vibration (direction reversals)
+        // Smooth unidirectional vertical dragging will NOT trigger reversals
+        if (dist > 0.6 && dist < 24) {
+          const dot = dx * touch.lastDx + dy * touch.lastDy;
+          if (dot < -0.5) {
+            touch.vibeEnergy = Math.min(1.0, touch.vibeEnergy + 0.34);
+          }
+          touch.lastDx = dx;
+          touch.lastDy = dy;
+        } else if (dist >= 24) {
+          touch.lastDx = dx;
+          touch.lastDy = dy;
+        }
+
+        // Spawn soft bioluminescent trail wisps along drag path
+        const trailStep = isHD ? 14 : 28;
+        const maxPuffs = isHD ? 44 : 14;
+        if (Math.hypot(x - touch.lastTrailX, y - touch.lastTrailY) >= trailStep) {
+          trailPuffs.push({
+            x,
+            y,
+            radius: 40 + Math.min(1, (now - touch.startTime) / 4000) * 32,
+            upperMix: touch.upperMix,
+            born: now,
+            lifeMs: isHD ? 950 : 650
+          });
+          if (trailPuffs.length > maxPuffs) trailPuffs.shift();
+          touch.lastTrailX = x;
+          touch.lastTrailY = y;
+        }
+
+        touch.x = x;
+        touch.y = y;
+        touch.lastX = x;
+        touch.lastY = y;
+        touch.lastMoveTime = now;
+
+        audioEngine.updateVoice(touch.voiceId, xNorm, yNorm);
+      }
+
+      function endWaterInput(inputId) {
+        const touch = activeTouches.get(inputId);
+        if (!touch) return;
+
+        const now = performance.now();
+        const holdSec = (now - touch.startTime) / 1000;
+        const charge = Math.min(1, holdSec / 4.0);
+        const radius = 88 + charge * 112;
+
+        if (holdActive) {
+          audioEngine.setVoiceTremolo(touch.voiceId, 0);
+          latchedClouds.set(touch.voiceId, {
+            x: touch.x,
+            y: touch.y,
+            radius,
+            charge,
+            upperMix: touch.upperMix,
+            phase: Math.random() * Math.PI * 2
+          });
+        } else {
+          const releaseSec = audioEngine.stopVoice(touch.voiceId);
+          fadingClouds.push({
+            x: touch.x,
+            y: touch.y,
+            radius,
+            charge,
+            upperMix: touch.upperMix,
+            releaseTime: now,
+            durationMs: releaseSec * 1000
+          });
+        }
+
+        activeTouches.delete(inputId);
+      }
+
+      // Explicit Multi-Touch Events (iOS Safari, Android Chrome, WebViews)
+      canvas.addEventListener('touchstart', (e) => {
+        lastTouchTime = performance.now();
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          beginWaterInput('t_' + t.identifier, t.clientX, t.clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        lastTouchTime = performance.now();
+        let handled = false;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const id = 't_' + t.identifier;
+          if (activeTouches.has(id)) {
+            handled = true;
+            moveWaterInput(id, t.clientX, t.clientY);
+          }
+        }
+        if (handled) e.preventDefault();
+      }, { passive: false });
+
+      function onWindowTouchEnd(e) {
+        lastTouchTime = performance.now();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const id = 't_' + t.identifier;
+          if (activeTouches.has(id)) {
+            endWaterInput(id);
+          }
+        }
+      }
+      window.addEventListener('touchend', onWindowTouchEnd, { passive: true });
+      window.addEventListener('touchcancel', onWindowTouchEnd, { passive: true });
+
+      // Explicit Mouse Events (Desktop, ignoring synthetic events within 500ms of touch)
+      canvas.addEventListener('mousedown', (e) => {
+        if (isSyntheticMouse()) return;
+        e.preventDefault();
+        beginWaterInput('mouse', e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isSyntheticMouse() || !activeTouches.has('mouse')) return;
+        moveWaterInput('mouse', e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isSyntheticMouse() || !activeTouches.has('mouse')) return;
+        endWaterInput('mouse');
+      });
+
+      /* ======================================================================
+       * 5. RENDER LOOP (60 FPS HD / 30 FPS LOW-POWER)
+       * ====================================================================== */
+      function drawCloud(x, y, radius, upperMix, alpha) {
+        if (alpha <= 0.002) return;
+        const d = radius * 2;
+        const x0 = x - radius;
+        const y0 = y - radius;
+
+        if (upperMix > 0.01) {
+          ctx.globalAlpha = alpha * upperMix;
+          ctx.drawImage(upperSprite, x0, y0, d, d);
+        }
+        if (upperMix < 0.99) {
+          ctx.globalAlpha = alpha * (1 - upperMix);
+          ctx.drawImage(lowerSprite, x0, y0, d, d);
+        }
+      }
+
+      let lastFrameTime = 0;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        if (!isHD && now - lastFrameTime < 32) return;
+        const dt = Math.min(0.1, (now - (lastFrameTime || now)) / 1000);
+        lastFrameTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 1. Soft motion trail wisps
+        for (let i = trailPuffs.length - 1; i >= 0; i--) {
+          const p = trailPuffs[i];
+          const progress = (now - p.born) / p.lifeMs;
+          if (progress >= 1) {
+            trailPuffs.splice(i, 1);
+            continue;
+          }
+          const alpha = 0.22 * Math.pow(1 - progress, 1.8);
+          drawCloud(p.x, p.y, p.radius * (1 + progress * 0.4), p.upperMix, alpha);
+        }
+
+        // 2. Fading released clouds (dissolve in sync with audio release tail)
+        for (let i = fadingClouds.length - 1; i >= 0; i--) {
+          const c = fadingClouds[i];
+          const progress = (now - c.releaseTime) / c.durationMs;
+          if (progress >= 1) {
+            fadingClouds.splice(i, 1);
+            continue;
+          }
+          const alpha = (0.36 + c.charge * 0.24) * Math.pow(1 - progress, 2.0);
+          drawCloud(c.x, c.y, c.radius * (1 + progress * 0.3), c.upperMix, alpha);
+        }
+
+        // 3. Latched HOLD clouds
+        for (const cloud of latchedClouds.values()) {
+          const breathe = Math.sin(now * 0.0022 + cloud.phase) * 9;
+          const alpha = 0.38 + cloud.charge * 0.22 + Math.sin(now * 0.0018 + cloud.phase) * 0.05;
+          drawCloud(cloud.x, cloud.y, cloud.radius + breathe, cloud.upperMix, alpha);
+        }
+
+        // 4. Active held touches + tremolo shimmer
+        for (const touch of activeTouches.values()) {
+          const holdSec = (now - touch.startTime) / 1000;
+          const charge = Math.min(1, holdSec / 4.0);
+
+          const idleMs = now - touch.lastMoveTime;
+          const decayRate = idleMs > 90 ? 2.6 : 1.1;
+          touch.vibeEnergy = Math.max(0, touch.vibeEnergy - dt * decayRate);
+
+          const tremDepth = touch.vibeEnergy * 0.28;
+          audioEngine.setVoiceTremolo(touch.voiceId, tremDepth);
+
+          const shimmer = 1.0 + Math.sin(now * 0.0364) * tremDepth * 0.55;
+          const breathe = Math.sin(now * 0.0028) * 7;
+          const radius = (88 + charge * 112 + breathe) * (1 + tremDepth * 0.14);
+          const alpha = (0.38 + charge * 0.26) * shimmer;
+
+          drawCloud(touch.x, touch.y, radius, touch.upperMix, alpha);
+        }
+
+        ctx.restore();
+      }
+
+      window.onload = function () {
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
+```
